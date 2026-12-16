@@ -7201,6 +7201,15 @@ function tailorLimb(body, arm, suit, cloth, skin, detail, side) {
               [2, 0],
             ];
     cut("shirt" + suit, top.concat(bottom), garment(cloth, "sleeve"));
+    if (!short) {
+      // Keep the wrist inside the sleeve even when the palm turns independently.
+      ball(lower, paint(skin,"wall"), 0, -L+.012, 0, .075, .093, .077);
+      if (detail) {
+        const edge=suit===0 ? 0x467870 : 0x493449;
+        rod3(lower,edge,0,-L+.025,0,.112,.009);
+        rod3(lower,edge,0,-L+.039,0,.114,.004);
+      }
+    }
     if (suit === 1) rod3(lower, 0x72978d, 0, -0.044, 0, 0.163, 0.044, 0.97);
     if (suit === 3) rod3(upper, 0xd19b4a, 0, -0.224, 0, 0.176, 0.022);
   } else {
@@ -9393,8 +9402,8 @@ function makePerson(root, a, detail = true) {
       if (a.suit === 0 && !flight) {
         const ease = rest * (1 - landing);
         if (d === 1)
-          target.lerp(v3(0.236, -0.069 + 0.008 * breath, 0.161), ease);
-        else target.lerp(v3(-0.248, -0.138, 0.088 + 0.012 * idleMotion), ease);
+          target.lerp(v3(0.257, -0.101 + 0.008 * breath, 0.146), ease);
+        else target.lerp(v3(-0.287, -0.155, 0.077 + 0.012 * idleMotion), ease);
       }
       if (a.suit === 2 && d === 1) target.lerp(v3(0.206, 0.081, 0.111), rest);
       if (clapper?.visible && d === -1)
