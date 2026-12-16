@@ -4,6 +4,12 @@
 
 Improve the four animated 3D characters. Use the reference sheet from the source package and inspect the same models in the crew viewer and in the game. Preserve the understated shading, third-person controls and browser performance.
 
+## 16 December 2026
+
+The [current public game](https://surajsh661.github.io/CREW-GAME/) has six neighbourhoods, animated character previews, jobs by phone, walk-in restaurants, street animals, road traffic and Metro platforms. The latest functional test passed 1,055 checks. The route simulation passed 528 walks and 528 drives. Recheck sustained performance with the new graphics.
+
+Use REQUESTS.md and TRAILER.md from the editable package for the full list. The next visual priorities are expression and body movement, noticeable gaps beyond market streets, vehicle contact and more varied pedestrians. Compare the same four street views using the local test server. The public site is single player and stores progress per browser.
+
 ## First session
 
 1. Open the owner’s existing workspace or unpack the source archive into a new folder. Read its HANDOFF.md and the newest entry in PROGRESS.md. Keep any work newer than the archive.
