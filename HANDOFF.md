@@ -1,0 +1,16 @@
+# Development handoff
+
+## Current focus
+
+Improve the four animated 3D characters. Use the reference sheet from the source package and inspect the same models in the crew viewer and in the game. Preserve the understated shading, third-person controls and browser performance.
+
+## First session
+
+1. Open the owner’s existing workspace or unpack the source archive into a new folder. Read its HANDOFF.md and the newest entry in PROGRESS.md. Keep any work newer than the archive.
+2. Open the local Crew-3D.html. Compare the front, profile and rear while standing, walking, running and speaking. Then use the keyboard to try a stop, turn, jump and a ride in the game.
+3. Edit the source files. The main character files are src/models.js, src/puppet.js, src/wardrobe.js and src/motion.js. Use scripts/build.mjs to rebuild the browser files.
+4. Run the local browser playthrough with temporary saves. Review the actual animation, update the progress log and refresh the local backup. Leave the public repo free of internal assets, recordings, credentials and saved games.
+
+## Suggested first message
+
+> Read the local HANDOFF.md and latest PROGRESS.md, play the browser game, and continue improving the actual 3D characters using the supplied reference sheet. Tell me in short, simple language what you see and what you change.
