@@ -1,3 +1,172 @@
+AEGIS by Mnilax
+https://github.com/Mnilax/aegis
+https://x.com/mnilax
+
+Parts of this game are taken from AEGIS, version 0.36.0, commit
+25d61f1164977eeb1739b3f65f5efcb68875e3c7, and changed to fit this game.
+The changes are ours. The author of AEGIS has not reviewed or endorsed them.
+
+What was taken and changed
+- The helicopter in src/heli-model.js: the "skyline" helicopter from
+  models/glb/vehicles21.glb at its finest level of detail, repacked from GLB
+  into arrays by tools/convert-heli.py and recoloured to this game's palette.
+
+- Nine sound cues in src/jetpack-sound-data.js (impeller, slip, rise, whoosh,
+  rush, impact, shock, sub, break): copied unchanged from
+  src/audio24/bank31.json. AEGIS cut and mixed them from the CC0 recordings
+  listed at the end of this file.
+
+The credit "AEGIS by Mnilax" with both addresses above must also be shown in the
+game's credits screen and in any end titles, with the addresses as links where
+links work.
+
+The licence of AEGIS follows in full.
+
+----------------------------------------------------------------------------
+
+AEGIS Attribution License 1.0
+
+Copyright (c) 2026 Mnilax
+AEGIS by Mnilax
+https://github.com/Mnilax/aegis
+https://x.com/mnilax
+
+You may use, copy, modify, combine, publish, distribute, sublicense and sell
+the original code, models and other original material provided under this
+license for any purpose, including commercial projects, subject to the
+following conditions.
+
+1. When you distribute the material or a substantial part of it, including
+   a modified version or an individual model, include this license and the
+   copyright and credit lines above in the files or accompanying documentation.
+   Preserve embedded attribution notices. A single notice may cover a bundle.
+
+2. When you publicly offer or distribute a project incorporating such material,
+   including a hosted game or website, visibly credit "AEGIS by Mnilax" with
+   both URLs above in the project or site Credits. Include this credit in
+   any in-product credits or end titles as well. If the project has no credits
+   section, add one to its public README, documentation or About page.
+   Make both URLs clickable where links are supported. A shared Credits
+   section can cover multiple uses. No on-screen watermark is required.
+
+3. Identify your modifications without suggesting endorsement by the author.
+   Preserve these conditions for the covered material in redistributions.
+
+Third-party material remains subject to its own terms. This license grants
+no rights in third-party characters, trademarks or other third-party works.
+
+The material is provided as is, without warranties of any kind, including
+merchantability, fitness for a particular purpose and non-infringement.
+To the extent permitted by law, the authors and contributors accept no
+liability for claims or damages arising from the material or its use.
+
+----------------------------------------------------------------------------
+
+Recordings those nine cues were made from
+
+Released by their authors under CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/). CC0 asks for no credit.
+They are listed so the source of each sound is on record. The licence shown on
+each source page was checked on 22 December 2026.
+
+impeller  Jet Turbine Noise.flac by qubodup
+          https://freesound.org/people/qubodup/sounds/205581/
+slip      Wind Tunnel by Electroviolence
+          https://freesound.org/people/Electroviolence/sounds/234537/
+rise      Jet Engine Start Cart.wav by C-V
+          https://freesound.org/people/C-V/sounds/704945/
+whoosh, rush  Fire Staff sound effects by LEGIT Audio
+          https://opengameart.org/content/fire-staff-sound-effects
+impact    Dynamite with sensor.wav by Listener
+          https://opengameart.org/content/dynamite-sound-effect
+shock     explosion3.ogg by EZduzziteh
+          https://opengameart.org/content/explosions-4
+sub       Muffled Distant Explosion.wav by NenadSimic
+          https://opengameart.org/content/muffled-distant-explosion
+break     mechanical_explosion.wav by Spring Spring
+          https://opengameart.org/content/mechanical-explosion
+
+
+Field recordings used for ambience
+All eight sources are released under the CC0 1.0 Universal dedication.
+https://creativecommons.org/publicdomain/zero/1.0/
+The edited loops use short excerpts, equal-power crossfades, filtering,
+level adjustment and MP3 encoding. The crowd mixes two excerpts of a
+single source. Each file includes 200 ms of matching audio at each end.
+
+amb-rain.mp3
+Rain (loopable) · Ylmir · Rain OGG.zip, 1.ogg
+https://opengameart.org/content/rain-loopable
+
+amb-river.mp3
+Sea and river wave sounds · RandomMind · VistulaShort.mp3
+https://opengameart.org/content/sea-and-river-wave-sounds
+
+amb-night.mp3
+Random Sounds Samples · Augmentality (Brandon Morris), submitted by HaelDB
+Cricket ambience, cricket ambienc276.ogg · CC0 option
+https://opengameart.org/content/random-sounds-samples
+
+amb-birds.mp3
+Park ambiences · Thimras · park_ambience_birds.wav
+https://opengameart.org/content/park-ambiences
+
+amb-wind.mp3
+Soft Wind in the Trees - Leaves rustle · Borgory · Freesound 751473
+https://freesound.org/people/Borgory/sounds/751473/
+
+amb-city.mp3
+Ext Mumbai City Traffic Ambience.wav · seventhsamurai · Freesound 585731
+https://freesound.org/people/seventhsamurai/sounds/585731/
+
+amb-crowd.mp3
+Crowd Ambience · FlatHill · Freesound 324757
+https://freesound.org/people/FlatHill/sounds/324757/
+
+amb-room.mp3
+Empty Office Ambience · simonjeffery13 · Freesound 750799
+https://freesound.org/people/simonjeffery13/sounds/750799/
+
+
+Additional game audio
+The following source files are released under CC0 1.0.
+https://creativecommons.org/publicdomain/zero/1.0/
+The game bundles trimmed, gain-adjusted or converted MP3 files.
+
+Kenney · Impact Sounds
+https://kenney.nl/assets/impact-sounds
+OGG mirror https://github.com/Boyquotes/kenney-impact-sounds-for-godot
+Carpet steps 000–003, concrete, grass and wood steps 002–003,
+bell heavy 001, generic light 000, glass light 001, metal heavy 001,
+plank medium 001, punch heavy 003 and medium 002, soft medium 001,
+tin medium 003, wood light 001. These supplement the Kenney recordings
+listed in delhi-assets.txt.
+
+pauliuw · Dog sounds
+https://opengameart.org/content/dog-sounds
+dog.7z · Dog Bark 1–3, Dog 2 and Sad Dog
+dog-bark-1, dog-bark-2, dog-bark-3, dog-growl, dog-yelp
+
+Kerzoven · Cat Purr & Meow
+https://opengameart.org/content/cat-purr-meow
+cat_purractive_loop.wav · cat-purr
+
+qubodup · Door Open, Door Close Set
+https://opengameart.org/content/door-open-door-close-set
+qubodup-DoorSet.7z · DoorOpen01, DoorClose03 and DoorClose04
+latch-open, latch-close, door-shut
+
+eXpl0it3r · Applause in a large hall or church
+https://opengameart.org/content/applause-in-a-large-hall-or-church
+applause-clapping-church-crowd-immersive.wav · applause
+
+Ville Nousiainen · Fast fight / battle music (looped), loop edit by XCVG
+https://opengameart.org/content/fast-fight-battle-music-looped
+https://soundcloud.com/mutkanto
+https://xcvgsystems.com
+fight_looped.wav · bout
+
+
 Copyright 2010 The Bangers Project Authors (https://github.com/googlefonts/bangers)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -117,6 +286,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  */
 
 
+Night music · assets/city-night.mp3
+
+Chill lofi inspired by omfgdude, made loopable by qubodup
+https://opengameart.org/content/chill-lofi-inspired
+https://opengameart.org/content/chill-lofi-inspired-loop-edit
+
+Both artists released their versions under CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The game uses the full 97.23-second loop edit, reduced by 2.4 dB and
+encoded as a 44.1 kHz stereo MP3 at 128 kbps with gapless metadata.
+https://opengameart.org/sites/default/files/chilllofir-loop.ogg
+Source SHA-256 ccaa02bb60310146f1fa3b1c70be0a5a57f0674b9c4944a22b85b0c03e932cdb
+
+
 Poly Haven · CC0 1.0 · https://polyhaven.com/license
 Asphalt 02, Brick Wall 001, White Stucco, Concrete Panels and Concrete Pavement. Colour and OpenGL normal maps, 1K.
 https://polyhaven.com/a/asphalt_02
@@ -124,12 +308,61 @@ https://polyhaven.com/a/brick_wall_001
 https://polyhaven.com/a/white_stucco
 https://polyhaven.com/a/concrete_panels
 https://polyhaven.com/a/concrete_pavement
+Bark Brown 01 and Leafy Grass. 1K colour maps for trees and lawns.
+https://polyhaven.com/a/bark_brown_01
+https://polyhaven.com/a/leafy_grass
+
+ambientCG · Leaf Set 005 · CC0 1.0 · https://ambientcg.com/view?id=LeafSet005
+1K colour and opacity maps for young shoots and canopy edges.
 
 Kenney · Impact Sounds · CC0 1.0 · https://kenney.nl/assets/impact-sounds
 Concrete, grass and wood footsteps. Punches, metal, soft, plate and wood impacts.
 Converted to MP3 from https://github.com/Boyquotes/kenney-impact-sounds-for-godot
 
 cannon-es 0.20.0 · https://github.com/pmndrs/cannon-es · see cannon-es.txt
+
+Poly Haven · CC0 1.0 · 1K fabric and leather colour samples for costume materials
+https://polyhaven.com/a/cotton_jersey
+https://polyhaven.com/a/denim_fabric
+https://polyhaven.com/a/brown_leather
+
+
+Camera, meals and motion
+Sources below are CC0 1.0. Clips have been trimmed, volume-adjusted,
+mixed down to mono and converted to MP3 for offline use.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+themightyglider · Camera · photo.ogg → camera
+https://opengameart.org/content/camera
+https://archive.org/details/CameraShutterSound
+
+cogitollc · Crunch sounds (burnt toast) · crunch_7 and crunch_10 → crisp-a, crisp-b
+https://opengameart.org/content/crunch-sounds-burnt-toast
+
+cogitollc · Crunch sounds (cucumber) · crunch_2 → bite-a
+https://opengameart.org/content/crunch-sounds-cucumber
+
+AntumDeluge · Apple Bite · apple_bite.ogg → bite-b
+https://opengameart.org/content/apple-bite
+https://freesound.org/s/333825/
+
+qubodup · Liquid Bottle Drink Set · bottle-open-01, swallow-01 and swallow-03
+https://opengameart.org/content/liquid-bottle-drink-set
+bottle-open, sip-a, sip-b
+
+qubodup · Swish · swosh-01 and swosh-10 → swish-a, swish-b
+https://opengameart.org/content/swish-bamboo-stick-weapon-swhoshes
+
+Peludo · Water Splash and sand footsteps · splash2 → splash
+https://opengameart.org/content/water-splash-and-sand-footsteps
+
+Kerzoven · Cat Purr & Meow · cat_mewfood.wav → cat-mew
+https://opengameart.org/content/cat-purr-meow
+
+ElevenLabs
+The pre-existing daytime music (dilli.mp3) and nine character lines
+(voice-0 through voice-8) have their generation details in assets/recordings.json.
+They are separate from the CC0 recordings listed above.
 
 
 Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com) Kalam-Regular.ttf: Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com) Kalam-Bold.ttf: Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com)
@@ -227,6 +460,174 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 
+The Missing Frames uses the MakeHuman community HM08 base mesh, the
+MakeHuman default skeleton and skin weights, and two adult macro targets.
+These individual assets are marked CC0 in the upstream source.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Source revision a8bc2d54ff0ac92e78ff71431b1023eda42bf482
+https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data
+
+3dobjs/base.obj
+rigs/default.mhskel
+rigs/default_weights.mhw
+targets/macrodetails/asian-female-young.target
+targets/macrodetails/asian-male-young.target
+
+Original credit includes Data Collection AB, Joel Palmius and Jonas Hauquier.
+The target files also credit Manuel Bastioni.
+
+scripts/import-human.py, hm08.py, import-pants.py and import-hands.py
+derive the offline geometry, neutral joint frames, four-link skin weights,
+garment patterns and hands from the above data. The game includes no
+MakeHuman executable or dependency on a running MakeHuman installation.
+
+Additional CC0 MakeHuman clothing data
+https://github.com/vidya-hub/makehuman-core/tree/06e129ac920593f9f315e03d6d5b3f843504de7f/data/clothes
+male_casualsuit03 and male_casualsuit04 (OBJ and MHClO)
+Data Collection AB, Joel Palmius and Jonas Hauquier, 2020.
+scripts/hm_clothes.py fits the upper garments to the game rig.
+Regenerate with python3 scripts/import-human.py build/hm08 --clothes
+after placing the source data in build/hm08. The weave, checks, kurta
+extension and saree draping geometry are authored in the game.
+
+
+Kenney · RPG Audio · CC0 1.0
+https://kenney.nl/assets/rpg-audio
+Mirror https://github.com/Boyquotes/kenney-rpg-audio-for-godot/tree/22eb79bb843b
+handle_coins_2.ogg and cloth_2.ogg converted to 44.1 kHz mono MP3 for the market purchase.
+
+
+Motion clips in src/motion-data.js
+
+Made from the Mesh2Motion animation library, https://github.com/Mesh2Motion/mesh2motion-app
+The animations are released under CC0 1.0 (public domain); no credit is required, and it is given here with thanks.
+Converted for this game by scripts/motion/bake.py and scripts/motion/convert.mjs. The full text follows.
+
+All 3d models, blend files, rigs, animations
+
+CC0 1.0 Universal
+By marking the work with a CC0 public domain dedication, the creator is giving up their copyright and allowing reusers to distribute, remix, adapt, and build upon the material in any medium or format, even for commercial purposes.
+
+Mission sounds
+Seven short effects used by the missions (src/missions.js). All CC0 1.0.
+Converted to MP3 at 96 kbps with Blender's sound mixdown. No other edits.
+
+Kenney · Sci-Fi Sounds, Impact Sounds, Interface Sounds, RPG Audio · CC0 1.0
+https://kenney.nl/assets
+OGG and WAV mirrors: github.com/Boyquotes (…-for-godot repositories) and github.com/Calinou
+  msn-blast.mp3   from Sci-Fi Sounds, explosion_crunch_000.ogg
+  msn-rumble.mp3  from Sci-Fi Sounds, low_frequency_explosion_000.ogg
+  msn-metal.mp3   from Impact Sounds, impact_metal_heavy_000.ogg
+  msn-yes.mp3     from Interface Sounds, confirmation_001.wav
+  msn-no.mp3      from Interface Sounds, error_004.wav
+  msn-paper.mp3   from RPG Audio, book_flip_1.ogg
+
+rubberduck · 100 CC0 SFX · CC0 1.0
+https://opengameart.org/content/100-cc0-sfx
+100-CC0-SFX.zip · SHA256 a5c135878c132f1c59cca54e60061c296cd0ac27ad031ca2c41b8cd5cab3c706
+  msn-crack.mp3   from explosion.ogg
+
+
+Small plants of the Aravali hills (src/aravali-kit.js, assets/aravali-plants.webp)
+
+Stylized Nature MegaKit, free Standard version, by Quaternius
+https://quaternius.com
+CC0 1.0 Universal (CC0 1.0) Public Domain Dedication
+https://creativecommons.org/publicdomain/zero/1.0/
+Used: the shapes Fern_1, Clover_2, Flower_3_Group, Plant_1 and Mushroom_Common,
+and the pictures Leaves, Flowers and Mushrooms, made smaller, joined into one
+sheet and repainted in the game.
+
+Every other plant in the hills is made in src/aravali-plants.js.
+
+
+Body and vehicle weight
+=======================
+src/body-weight.js and src/car-weight.js are written for this game. Their
+methods were ported from the three MIT projects below. No art, names, scenes
+or data were taken from any of them.
+
+1. godot-active-ragdoll, by Danil Khmyrov
+   The hit, the stagger with real steps, muscle tone by group, loss of
+   balance, the collapse that starts at the legs, the brace in a fall.
+2. RagdollFightingChampionship, by radityabhardana
+   The loss of tone with a turn of the head and chest on a knockout, and the
+   impulse from closing speed and mass. No fighter or name was used.
+3. ArcadeCarPhysics, by Sergey Makeev
+   A spring and damper at every wheel, and the anti-roll link of an axle.
+
+------------------------------------------------------------ godot-active-ragdoll
+MIT License
+
+Copyright (c) 2026 Danil Khmyrov
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------ RagdollFightingChampionship
+MIT License
+
+Copyright (c) 2026 radityabhardana
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------ arcadecarphysics
+MIT License
+
+Copyright (c) 2018 Sergey Makeev
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+
 Copyright 2021 The Pixelify Sans Project Authors (https://github.com/eifetx/Pixelify-Sans)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -320,6 +721,37 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+-------------------------------------------------------
+License:
+CC0 1.0 Universal (CC0 1.0) 
+Public Domain Dedication
+https://creativecommons.org/publicdomain/zero/1.0/
+
+------------------------------------------------------
+Models by @Quaternius
+Consider supporting me on Patreon!
+
+https://www.patreon.com/quaternius
+
+
+Universal Animation Library
+https://quaternius.com/packs/universalanimationlibrary.html
+GLB source https://raw.githubusercontent.com/Seyamalam/blood-league-kickoff/main/public/assets/vendor/quaternius/universal-animation-library.glb
+SHA256 4c748767741a3e495d89667b9a218b690ba9810b9517a12e960780e3ca72c4e9
+Adapted wrist tracks for Walk_Loop, Sprint_Loop, Jump_Start, Jump_Land, Punch_Jab and Punch_Cross.
+Also adapted fall and impact tracks from Death01 and Hit_Chest.
+
+Animal animation samples · Quaternius · CC0 1.0
+The game uses custom animal geometry with adapted animation curves.
+Animated Animals, Vol. 2
+https://opengameart.org/content/animated-animales-low-poly
+https://hydecogames.com/art/packs/quaternius-animated-animals-vol2/
+Source archive SHA256 ea111fbf21c2b0130a45af0152841991e3f365a8e78fcd0ff7bca8dea275ce9e
+Shiba Inu, Ultimate Animated Animals
+https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/animals_pack/ShibaInu.glb
+Source GLB SHA256 4c8d4d9361a3abd4ef08a9a09aeabf1eb5d4cbddfd4ce271aacf64a254f1dbc1
 
 
 Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
@@ -417,6 +849,135 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 
+Strada: material used in The Missing Frames
+===========================================
+
+Parts of this game are taken or adapted from Strada.
+
+Source:   https://github.com/Leonxlnx/Strada
+Commit:   49c6e860c5370dbeac152e8b1a59f57cb88c219a (main, committed 15 December 2026,
+          fetched 22 December 2026)
+Licence:  MIT. The repository README says: "The game code, original assets,
+          procedural generators and Blender scenes are released under the
+          MIT license."
+
+Keep this file with the game and with any build of it. List below every
+Strada file that is used, and what was changed. Remove a line when its
+file is no longer used.
+
+Files in use
+------------
+Add a line when a file from pickups/strada/ goes in.
+
+  path in Strada                     where it is in this game        changes
+  ---------------------------------  ------------------------------  -------
+  public/models/0.car, 0-lite.car    src/sport-models.js (corsa)     reduced and repacked
+  public/models/1.car, 1-lite.car    src/sport-models.js (falco)     reduced and repacked
+  public/models/2.car, 2-lite.car    src/sport-models.js (strale)    reduced and repacked
+
+The three car lines apply only if the sports cars in drive/ are added.
+Delete them if they are not. Their full record is drive/licenses/strada.txt.
+
+Not taken from Strada: its name, logo, menus, music, routes and scenery
+layout. Three.js keeps its own MIT licence (licenses/ already carries it).
+
+The licence
+-----------
+
+MIT License
+
+Copyright (c) 2026 Leonxlnx and Strada contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+The three car models: full record
+=================================
+
+Sports car models: source and licence
+=====================================
+
+The car bodies, glass, wheels and far models in sport-models.js are adapted
+from the three player cars of Strada.
+
+Source:   https://github.com/Leonxlnx/Strada
+Commit:   49c6e860c5370dbeac152e8b1a59f57cb88c219a  (main, fetched 22 December 2026)
+Licence:  MIT. The repository README says: "The game code, original assets,
+          procedural generators and Blender scenes are released under the
+          MIT license."
+
+Files taken (unchanged copies are in upstream/, with SHA-256):
+  public/models/0-lite.car  0e22ccb83d7575e876523eb8c217b7c654d2560549bc1ae15866ff322a628502
+  public/models/0.car  939d436e2c6f13562035ba1e2e7f6636535f5175d7de9c5dbf08fcfd785ab4bf
+  public/models/1-lite.car  a32fb8c3435d1a6565880e9028bb8fdd66a98907ed821c4995fc9e7d6f18e6fd
+  public/models/1.car  a50e0dc42d5a6a89036bd91f18f09bd6ab1d1442025c64c97ec9f21e0a515b05
+  public/models/2-lite.car  951cbe16b2bff8feef50f994480d72e886cde4144d58c499ace2e0b65d0df71b
+  public/models/2.car  05c014c02d0e5ec3dc4ca85c9b0eb8efba66901a6ef0f92a33c70287f40ca127
+  LICENSE  972f1ab4a42db6a565e2f9f396e4e128b5e8dee125024d5ab219ccaefb838d17
+
+What was changed (by sport_cars.py):
+  - turned half a turn about the vertical and moved so the origin is on the
+    ground midway between the axles, nose toward +Z
+  - vertices the source split for normals and finishes were welded
+  - glass separated from the body
+  - body reduced from about 114,000 to 122,000 triangles to 40,000, glass to
+    1,800, wheel from about 10,000 to 3,000, with Blender's collapse decimation
+  - the far model is the source's "-lite" body with four simplified wheels
+    fused in, reduced to 5,200 triangles
+  - stored normals dropped; hard edges re-marked at 38 degrees
+  - the source's 19 shader finishes mapped onto this game's finish palette;
+    body paint made a recolourable slot
+  - baked shade kept as one byte per vertex, taken from the nearest source vertex
+  - repacked as 16-bit positions, palette indices and indices in base64
+Not taken: Strada's code, shaders, cockpits, lamp optics, textures, sounds,
+routes or names for use in the game. Its lettering
+and badges were part of the meshes and have been taken off: the names and
+type marks on the tail, the bonnet, wheel and brake badges, the engine
+cover and door lettering, the tyre lettering and the number plate text.
+
+The MIT licence requires this notice to stay with copies of the models:
+
+----------------------------------------------------------------------
+MIT License
+
+Copyright (c) 2026 Leonxlnx and Strada contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+----------------------------------------------------------------------
+
+
 The MIT License
 
 Copyright © 2010-2025 three.js authors
@@ -438,3 +999,79 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+
+Transport recordings
+
+Freesound lists all ten source recordings under CC0 1.0.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The game uses excerpts from the published high quality MP3 previews. Edits
+include mono downmix, high-pass filtering, gain adjustment, trimming, fades
+and MP3 encoding. Engine, train, road and siren loops use crossfades. The
+siren recording also has level compensation for the car's changing distance.
+
+engine-idle.mp3, engine-car.mp3
+Car Engine Contact Recording-Mini Cooper S 2019.wav by TheLittleCrow
+https://freesound.org/people/TheLittleCrow/sounds/669618/
+
+engine-bike.mp3
+Motorcycle_Yamaha_Tenere_250CC_Enduro_Idle.wav by Singular_Estudio
+https://freesound.org/people/Singular_Estudio/sounds/510231/
+
+engine-diesel.mp3
+Truck Engine Idle Loops.flac by qubodup
+https://freesound.org/people/qubodup/sounds/187564/
+
+train-roll.mp3
+Subway Riding in Vienna by Breviceps
+https://freesound.org/people/Breviceps/sounds/462658/
+
+tire-road.mp3
+Inside Car Noise While Driving by jackthemurray
+https://freesound.org/people/jackthemurray/sounds/439311/
+
+police-siren.mp3
+AMB_Siren_Police_Approach_001.wav by conleec
+https://freesound.org/people/conleec/sounds/159738/
+
+car-horn.mp3
+Car Honk by qubodup
+https://freesound.org/people/qubodup/sounds/185479/
+
+cycle-bell.mp3
+Fahrradglocke / Bicycle bell by vollkornbrot
+https://freesound.org/people/vollkornbrot/sounds/488899/
+
+car-crash.mp3
+S37-14 Two cars crash foley; good metallic bump.wav by craigsmith
+https://freesound.org/people/craigsmith/sounds/675466/
+
+tire-skid.mp3
+G39-21-Tire Squeals.wav by craigsmith
+https://freesound.org/people/craigsmith/sounds/438638/
+
+
+The drawn faces of the cast start from the head of a VRoid Studio sample
+character by pixiv Inc.: its face mesh and its expression shapes.
+Sample models listed as CC0. The licence field stored in the file was read
+before use.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Downloaded 24 December 2026 from
+https://github.com/madjin/vrm-samples
+SHA-256 of the three files looked at:
+b7bcad5e5890abc4d7c65f9afc31da2445db03197d44f1ec10447f9db5abeaff  Sendagaya_Shibu.vrm
+b1372131bdbf233f46320146d565f342a7e4f6f4b8f2aefb301f1a283ec07e1e  Victoria_Rubin.vrm
+f2bf78f28a24e2f75f5ca0b6c3b646654c394e4b03592dfaa0d0633ef0972b4d  Vita.vrm
+
+scripts/anime-head/extract.py and bake.py turn one face into
+src/anime-head-data.js: welded, rounded, rescaled to our head, with a new
+back of the skull. src/anime-face.js then reshapes it for each person.
+No texture, hair, body, clothing or name from these three samples is in the game.
+
+Men's hair (src/mens-hair-data.js, made by scripts/mens-hair/bake.py)
+HairSample_Male.vrm and Sakurada_Fumiriya.vrm, VRoid Studio sample characters by pixiv Inc.
+Both files carry the licence CC0 (public domain dedication) in their own data.
+Taken from the collection https://github.com/madjin/vrm-samples
+Only the shape of the hair locks is used. They were cut, curled and coloured anew for this game.

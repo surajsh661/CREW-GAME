@@ -261,8 +261,7 @@ svg {
   justify-content: center;
   gap: 9px;
 }
-.primary,
-#interact {
+.primary {
   background: var(--gold);
 }
 .cast {
@@ -771,8 +770,7 @@ kbd {
   .propList button:hover,
   .attacks button:hover,
   .pad button:hover,
-  .plaque:hover,
-  #interact:hover {
+  .plaque:hover {
     background: var(--sky);
   }
   .slot:hover {
@@ -1208,26 +1206,15 @@ kbd {
   gap: 8px;
   z-index: 4;
 }
-#ride .btn {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 46px;
-  color: #102331;
-  background: #ffcf55;
-  border: 2px solid #152638;
-  border-radius: 10px;
-  box-shadow: 0 3px 0 #152638;
-  padding: 8px 15px;
-  font: 700 16px Body;
+#ride .icon {
+  color: #fffaf1;
+  background: #112633ed;
+  border: 1px solid #d3f4ff5e;
+  border-radius: 12px;
+  box-shadow: 0 3px 9px #0b162944;
 }
-#ride .btn:hover {
-  background: #ffebaa;
-}
-#ride kbd {
-  background: #142637;
-  color: white;
-  font: 700 15px Body;
+#ride .icon:hover {
+  color: #ffcf55;
 }
 #driveSpeed:not(:empty) {
   color: white;
@@ -1537,6 +1524,7 @@ kbd {
 #recovery:not(:empty),
 .walkHelp,
 .mission,
+#interact,
 .worldtop .icon {
   font:
     700 clamp(12px, 1vw, 15px) Body,
@@ -1565,7 +1553,6 @@ kbd {
 #meters kbd,
 .walkHelp kbd,
 .filters kbd,
-#ride kbd,
 .attacks kbd,
 #interact kbd {
   font:
@@ -1645,6 +1632,38 @@ kbd {
 #mapPick {
   font: 700 17px Body;
   line-height: 1.35;
+}
+#connections {
+  display: grid;
+  gap: 5px;
+  color: #aed0da;
+  font: 500 13px Body;
+}
+#connections:not(:empty) {
+  margin-top: 12px;
+}
+#connections .btn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px 8px;
+  border-radius: 7px;
+  background: #1e4354;
+  border: 1px solid #407384;
+  color: #a3edff;
+  font: 700 14px Body;
+  box-shadow: none;
+  text-align: left;
+}
+#connections .btn:hover,
+#connections .btn:focus-visible {
+  border-color: #ffd254;
+  background: #264f62;
+}
+#connections .btn span + span {
+  font: 500 12px Body;
+  color: #ebf6ff;
 }
 .maplist {
   scrollbar-color: #57727e transparent;
@@ -1806,24 +1825,36 @@ body:not(.touch) .attacks {
 .roadDial.braking #driveGear {
   background: #ff815f;
 }
-#ride .btn kbd {
-  background: #122332;
-  color: #fff;
-  border: 0;
-  box-shadow: none;
+#interact {
+  min-height: 42px;
+  padding: 8px 14px 8px 10px;
+  letter-spacing: 0.01em;
 }
-.touch #ride .btn kbd {
+#interact kbd {
+  min-width: 24px;
+  padding: 3px 6px;
+  background: #ffd466;
+  box-shadow: 0 2px #a97828;
+}
+#interact:hover {
+  background: #23536a;
+}
+#interact.handAction {
+  min-width: 48px;
+  height: 48px;
+  padding: 11px;
+  border-radius: 50%;
+}
+#interact.handAction svg {
+  width: 24px;
+  height: 24px;
+}
+.touch #interact kbd {
   display: none;
 }
 @media (max-width: 970px), (max-height: 550px), (pointer: coarse) {
   #ride .roadDial {
     width: 106px;
-  }
-  #ride .btn {
-    padding: 5px 9px;
-    min-height: 39px;
-    font-size: 14px;
-    gap: 5px;
   }
 }
 @media (max-width: 719px) {
@@ -1859,6 +1890,29 @@ body:not(.touch) .attacks {
   line-height: 1.15;
   font-size: 13px;
   pointer-events: none;
+}
+.pursuit .pursuitTrack {
+  margin: 6px 0 2px;
+  height: 3px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #72889e66;
+}
+.pursuitTrack i {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  background: #74ddc8;
+}
+.pursuit.warning {
+  min-width: 112px;
+  color: #ffcf65;
+}
+.pursuit.warning i {
+  background: #ffcf65;
+}
+.pursuit[data-seen="yes"] .pursuitTrack i {
+  background: #ff6a57;
 }
 .pursuit b {
   display: block;
@@ -1908,5 +1962,763 @@ body:not(.touch) .attacks {
   }
   .sheet.crewDialog .workList {
     max-height: 24vh;
+  }
+}
+
+/* Hold the last live frame while the fine is shown. */
+#game:has(#arrestScene) :is(#ui, #toast) {
+  visibility: hidden;
+}
+#arrestScene {
+  position: absolute;
+  inset: 0;
+  z-index: 48;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(90deg, #204cd24d, transparent 22% 78%, #fe413a47);
+  box-shadow: inset 0 0 9vmin #11142888;
+  isolation: isolate;
+}
+#arrestScene::before,
+#arrestScene::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 7.5%;
+  background: #11121c;
+  transition: height 0.17s;
+}
+#arrestScene::after {
+  inset: auto 0 0;
+}
+#arrestScene.charged {
+  background: #11121c;
+}
+#arrestScene.charged::before,
+#arrestScene.charged::after {
+  height: 10.5%;
+}
+#arrestScene canvas {
+  position: absolute;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  filter: grayscale(1) contrast(1.13) brightness(0.68);
+  animation: custodyStill 2.16s ease-out both;
+}
+.custodyCard {
+  display: grid;
+  justify-items: center;
+  transform: rotate(-5deg) translateY(13vmin);
+  color: #fffaf0;
+  animation: custodyImpact 0.31s cubic-bezier(0.15, 0.84, 0.28, 1.06) both;
+}
+.custodyCard b {
+  white-space: nowrap;
+  font:
+    normal min(17vw, 23vh)/0.95 Action,
+    sans-serif;
+  letter-spacing: 0.018em;
+  -webkit-text-stroke: 0.035em #171322;
+  paint-order: stroke fill;
+  text-shadow:
+    0.025em 0.047em #ed4337,
+    0.052em 0.065em #171322;
+}
+.custodyCard span {
+  display: flex;
+  align-items: center;
+  gap: 0.52em;
+  margin-top: 0.78em;
+  background: #161523;
+  padding: 0.48em 1.24em;
+  font:
+    700 clamp(14px, 3vmin, 29px)/1.2 Body,
+    sans-serif;
+}
+.custodyCard strong {
+  color: #ffcf55;
+}
+.custodyCard i {
+  width: 1px;
+  height: 1em;
+  background: #fff7;
+  margin: 0 0.2em;
+}
+@keyframes custodyImpact {
+  from {
+    opacity: 0;
+    scale: 1.74;
+  }
+  66% {
+    opacity: 1;
+    scale: 0.93;
+  }
+  to {
+    scale: 1;
+  }
+}
+@keyframes custodyStill {
+  from {
+    transform: scale(1.025);
+    filter: contrast(1.52) brightness(1.32);
+  }
+  11% {
+    filter: grayscale(1) contrast(1.13) brightness(0.68);
+  }
+  to {
+    transform: scale(1.105);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #arrestScene canvas,
+  .custodyCard {
+    animation: none;
+  }
+}
+
+/* Character studio shares the campaign's dressing room. */
+.build.styler {
+  gap: clamp(9px, 1.45vh, 16px);
+  padding: clamp(16px, 2.25vw, 32px);
+  width: min(44vw, 510px);
+  max-height: 93%;
+  right: max(5%, calc(24% - 255px));
+}
+.styler label {
+  grid-template-columns: minmax(100px, 32%) minmax(0, 1fr);
+  font-weight: 600;
+}
+.build #name {
+  min-width: 0;
+  width: 100%;
+  padding: 9px 11px;
+  border: 1.5px solid #879196;
+  background: #fffef9;
+  font: inherit;
+  color: var(--ink);
+  border-radius: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: text;
+}
+.styler .palette button {
+  width: clamp(21px, 2.55vw, 35px);
+  border: 1px solid #3232494d;
+}
+.build .palette.skin {
+  display: grid;
+  gap: 9px;
+  grid-template-columns: minmax(52px, 1fr) repeat(6, minmax(0, 0.55fr));
+  justify-items: center;
+}
+.build .palette.skin span {
+  grid-row: span 2;
+  justify-self: start;
+}
+.build .palette.skin button {
+  width: min(100%, 34px);
+  padding: 0;
+}
+.styleHeading,
+.styleTabs,
+.styleTools > div,
+.dyes > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+.styleHeading small {
+  letter-spacing: 0.095em;
+  font: 600 16px Pixel;
+}
+.styleHeading button {
+  font: 600 14px Body;
+  background: none;
+  color: #38516e;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.styleTabs {
+  border-radius: 6px;
+  background: #e9e3d6;
+  padding: 4px;
+}
+.styleTabs button {
+  font: 600 clamp(12px, 1.16vw, 16px) Body;
+  flex: 1;
+  min-height: 36px;
+  background: none;
+  border-radius: 4px;
+  padding: 3px;
+}
+.styleTabs button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff8e6;
+  box-shadow: none;
+  outline: 0;
+}
+.styleTabs button:focus-visible {
+  outline: 3px solid #e3611c;
+}
+.styler .row {
+  margin-top: 5px;
+}
+.styler .btn {
+  font-size: 16px;
+  min-height: 43px;
+  padding: 8px 14px;
+}
+.dyes > div {
+  margin: 3px 0 9px;
+  gap: clamp(3px, 0.42vw, 7px);
+}
+.dyes b {
+  font-size: 14px;
+  color: #49617c;
+}
+.dyes button {
+  flex: 1;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  border: 1px solid #20223833;
+  min-width: 0;
+  padding: 0;
+}
+.dyes button[aria-pressed="true"],
+.styler .palette button[aria-pressed="true"] {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+.styleTools {
+  display: flex;
+  gap: 10px;
+  position: absolute;
+  align-items: center;
+  bottom: 4vh;
+  left: 26.4%;
+  transform: translateX(-50%);
+}
+.styleTools > div {
+  background: #102237de;
+  border: 1px solid #b6d3e659;
+  padding: 4px;
+  border-radius: 8px;
+}
+.styleTools button,
+.styleTools .btn {
+  background: none;
+  box-shadow: none;
+  color: #fffae8;
+  font: 600 15px Body;
+  white-space: nowrap;
+  min-height: 34px;
+  border: 0;
+  padding: 5px 11px;
+}
+.styleTools button[aria-pressed="true"] {
+  color: #172637;
+  background: #ffd054;
+}
+.styleTools > div:first-child > button:not(.btn) {
+  font-size: 23px;
+  padding: 1px 10px;
+}
+@media (max-width: 850px) {
+  .styleTools button,
+  .styleTools .btn {
+    font-size: 13px;
+    padding: 4px 7px;
+  }
+  .styler label {
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
+  .build.styler {
+    width: 48vw;
+    right: 2%;
+  }
+}
+@media (max-width: 720px) and (orientation: portrait) {
+  .build.styler {
+    width: 94%;
+    max-height: 58%;
+    right: 3%;
+  }
+  .styler #name {
+    padding: 7px;
+  }
+  .styleTools {
+    bottom: 60.6%;
+    left: 50%;
+    gap: 4px;
+  }
+  .styleTools button,
+  .styleTools .btn {
+    font-size: 12px;
+    padding: 3px 6px;
+    min-height: 23px;
+  }
+  .styleTools > div {
+    padding: 2px;
+  }
+  .styleTools > div:first-child > button:not(.btn) {
+    padding: 0 5px;
+  }
+}
+.styleHeading small {
+  margin-right: auto;
+}
+.testHead .btn + .btn {
+  margin-left: 0;
+}
+@media (max-width: 520px) {
+  .testHead {
+    gap: 6px;
+  }
+  .testHead img {
+    width: 48px;
+  }
+  .testHead .btn {
+    padding: 7px 10px;
+    font-size: 14px;
+  }
+  .styleHeading small {
+    font-size: 13px;
+  }
+  .styleHeading button {
+    font-size: 13px;
+  }
+}
+
+.lookField > div:first-child {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(88px, 32%) minmax(0, 1fr);
+  font-weight: 600;
+  gap: 6px;
+}
+.lookStep,
+.lookGrid {
+  display: grid;
+  grid-template-columns: 38px 1fr 38px;
+  background: #ebe5d9;
+  border-radius: 8px;
+  padding: 3px;
+  gap: 3px;
+}
+.lookField button {
+  font: 600 clamp(12px, 1.12vw, 16px) Body;
+  min-height: 34px;
+  background: #fffdf6;
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 3px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.lookStep button:not([aria-expanded]) {
+  background: transparent;
+  font: 700 22px Body;
+  color: #395368;
+}
+.lookGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-height: 200px;
+  overflow-y: auto;
+  margin-top: 5px;
+}
+.lookGrid small {
+  grid-column: 1/-1;
+  padding: 5px;
+}
+.lookGrid button[aria-pressed="true"],
+.lookStep button[aria-expanded="true"] {
+  background: #23364a;
+  color: #fff8e6;
+}
+.lookField button:hover,
+.lookField button:focus-visible {
+  background: #ffd966;
+  color: #19293f;
+  outline: none;
+}
+.styler .row {
+  position: sticky;
+  bottom: 0;
+  background: inherit;
+  z-index: 2;
+}
+@media (max-width: 620px) {
+  .lookStep {
+    grid-template-columns: 30px 1fr 30px;
+  }
+  .lookGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .styleTabs button {
+    font-size: 12px;
+  }
+}
+
+/* Live street combat leaves the scene and the movement pad available. */
+#streetActions:not([hidden]) {
+  position: absolute;
+  bottom: var(--pad);
+  right: var(--pad);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(96px, auto));
+  gap: 5px;
+  pointer-events: auto;
+}
+#streetActions button {
+  background: #102330f0;
+  color: var(--white);
+  border: 1px solid #c7e9f354;
+  font:
+    700 clamp(11px, 1vw, 15px) Body,
+    sans-serif;
+  padding: 8px 10px;
+  border-radius: 9px;
+  touch-action: none;
+}
+#streetActions kbd {
+  color: var(--gold);
+  margin-right: 6px;
+}
+#streetActions button:nth-child(4) {
+  background: #0f534e;
+  border-color: #72ddd1;
+}
+#streetActions .charging {
+  color: #b1b8c3;
+}
+#streetActions button.press {
+  background: #6c4522;
+}
+#ui:has(#streetActions:not([hidden])) .jump {
+  display: none;
+}
+@media (max-width: 900px), (pointer: coarse) {
+  #streetActions:not([hidden]) {
+    bottom: calc(var(--pad) + 57px);
+    grid-template-columns: repeat(2, minmax(74px, auto));
+  }
+  #streetActions button {
+    padding: 7px 5px;
+    min-height: 38px;
+  }
+  #streetActions kbd {
+    display: none;
+  }
+}
+@media (max-height: 530px) {
+  #streetActions:not([hidden]) {
+    bottom: var(--pad);
+  }
+  #ui:has(#streetActions:not([hidden])) #meters {
+    max-width: 50vw;
+  }
+}
+
+#driverGuard {
+  display: none;
+}
+.touch #driverGuard:not([hidden]) {
+  display: block;
+  position: absolute;
+  right: var(--pad);
+  bottom: calc(var(--pad) + 120px);
+  background: var(--gold);
+  border-radius: 16px;
+  color: var(--ink);
+  padding: 16px 24px;
+  pointer-events: auto;
+  touch-action: none;
+}
+.touch #driverGuard.press {
+  background: #93eccd;
+}
+/* loading bar while the city is being built */
+#load .loadBar {
+  display: block;
+  width: 180px;
+  height: 4px;
+  margin: 14px auto 0;
+  border-radius: 2px;
+  background: linear-gradient(currentColor, currentColor) 0 0 / calc(var(--part, 0) * 100%) 100% no-repeat, #ffffff24;
+}
+/* timed run clock */
+.runTag {
+  position: absolute;
+  top: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 7px 16px;
+  border-radius: 10px;
+  background: #0f2430d9;
+  color: #fff;
+  font: 13px Body, sans-serif;
+  pointer-events: none;
+}
+.runTag[hidden] { display: none; }
+.runTag b { font-size: 21px; font-variant-numeric: tabular-nums; }
+.runTag em { font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
+.runTag .up { color: #8df0a4; }
+.runTag .down { color: #ff9d8a; }
+
+/* Driving display: a large dial at the bottom right, buttons beside it. */
+.dialLamps {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 4cqw;
+}
+.roadDial .dialLamps svg {
+  width: 8.5cqw;
+  height: 8.5cqw;
+  fill: none;
+  stroke: #d7f3ff2b;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.roadDial .dialLamps #lampHead.on { stroke: #7fe0ff; }
+.roadDial .dialLamps #lampHand.on { stroke: #ff7157; }
+.roadDial .dialLamps #lampTyre.on { stroke: #ffcb51; }
+@media (min-width: 720px) {
+  body:not(.touch) #ride:not(:empty) {
+    left: auto;
+    right: var(--pad);
+    bottom: var(--pad);
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-rows: 1fr auto;
+    gap: 8px 10px;
+    align-items: end;
+  }
+  body:not(.touch) #ride .roadDial {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: clamp(190px, 18.5vw, 330px);
+  }
+  body:not(.touch) #ride .icon { grid-column: 1; }
+  body:not(.touch) .roadDial #driveSpeed:not(:empty) { font-size: 25cqw; top: 57%; }
+  body:not(.touch) .speedUnit { top: 74%; }
+  body:not(.touch) .roadDial text { font-size: 9px; }
+  body:not(.touch) #ui:has(#ride:not(:empty)) .walkHelp { display: none; }
+}
+@media (min-width: 720px) and (max-height: 550px) {
+  body:not(.touch) #ride .roadDial { width: 168px; }
+}
+
+/* Money, health and police stars, together at the top right. */
+.corner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+#purse {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  pointer-events: none;
+}
+#purse .cash {
+  font: 800 clamp(22px, 2vw, 32px) / 1.05 Body, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #ffd466;
+  -webkit-text-stroke: 4px #102330;
+  paint-order: stroke fill;
+}
+#purse .vital {
+  min-height: 34px;
+  padding: 5px 11px;
+}
+#purse .vital div {
+  width: clamp(80px, 9vw, 150px);
+  height: 10px;
+  overflow: hidden;
+}
+#purse .vital svg {
+  color: #fb6763;
+}
+#purse .vital.low {
+  border-color: #ff6a57;
+  color: #ff9b8c;
+}
+#purse .pursuit {
+  position: static;
+}
+@media (max-width: 760px), (max-height: 600px) {
+  #purse {
+    gap: 3px;
+  }
+  #purse .cash {
+    font-size: 19px;
+  }
+  #purse .vital {
+    min-height: 28px;
+    padding: 3px 7px;
+  }
+  #purse .vital div {
+    width: 62px;
+  }
+}
+
+/* The weapon wheel, the weapon beside health and money, and the thumb button. */
+#armWheel {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  background: radial-gradient(circle at 50% 50%, #0b1c2800 0 24%, #0b1c28b8 72%);
+  touch-action: none;
+}
+#armWheel[hidden],
+#armUse[hidden] {
+  display: none;
+}
+#armWheel svg {
+  width: min(82vmin, 640px);
+  height: min(82vmin, 640px);
+  overflow: visible;
+}
+#armWheel [data-arm] {
+  cursor: pointer;
+}
+#armWheel text:not([data-own]) {
+  font-family: Body, sans-serif;
+  font-weight: 700;
+  text-anchor: middle;
+  fill: #fff8e9;
+}
+#armWheel .armN {
+  font-size: 17px;
+  paint-order: stroke fill;
+  stroke: #0b1c28;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  font-variant-numeric: tabular-nums;
+}
+#armWheel .armK {
+  font-size: 14px;
+  font-weight: 800;
+}
+#armWheel text.armK[fill="#241b2f"] {
+  fill: #241b2f;
+}
+#armWheel .armHi {
+  font-family: Hand, Body, sans-serif;
+  font-size: 23px;
+  fill: #ffd466;
+}
+#armWheel .armT {
+  font-size: 23px;
+  font-weight: 800;
+}
+#armWheel .armS {
+  font-size: 14.5px;
+  font-weight: 600;
+  fill: #cfe4ec;
+}
+#armWheel .armS[fill="#ffd466"] {
+  fill: #ffd466;
+}
+#armChip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 2px 11px 2px 7px;
+  overflow: hidden;
+  pointer-events: auto;
+  cursor: pointer;
+  color: #fff8e9;
+  background: #102330f0;
+  border: 1px solid #c7e9f339;
+  border-radius: 10px;
+  box-shadow: 0 3px 14px #06152224;
+  font: 700 clamp(12px, 1vw, 15px) Body, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+#armChip b {
+  color: #ffd466;
+  font-size: 1.2em;
+}
+#armChip .armIcon {
+  width: 51px;
+  height: 34px;
+}
+#armChip .armIcon,
+#armUse .armIcon {
+  filter: drop-shadow(0 0 1px #c7e9f3) drop-shadow(0 0 1px #c7e9f399);
+}
+#armChip.away {
+  opacity: 0.62;
+}
+#armChip.empty b {
+  color: #ff8c7b;
+}
+#armChip.ready span {
+  color: #ffd466;
+}
+#armChip i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: #ffd466;
+  transform-origin: left;
+}
+#armUse {
+  position: absolute;
+  right: calc(var(--pad) + 62px);
+  bottom: calc(var(--pad) + 88px);
+  width: 78px;
+  height: 78px;
+  display: none;
+  place-items: center;
+  padding: 0;
+  color: #fff8e9;
+  background: #102330e6;
+  border: 3px solid #ffd466;
+  border-radius: 50%;
+  box-shadow: 0 3px 14px #06152255;
+  touch-action: none;
+}
+.touch #armUse:not([hidden]) {
+  display: grid;
+}
+#armUse .armIcon {
+  width: 60px;
+  height: 40px;
+}
+@media (max-width: 760px), (max-height: 600px) {
+  #armChip {
+    min-height: 30px;
+    padding: 1px 8px 1px 5px;
+  }
+  #armChip .armIcon {
+    width: 39px;
+    height: 26px;
+  }
+  #armWheel svg {
+    width: min(94vmin, 640px);
+    height: min(94vmin, 640px);
   }
 }
