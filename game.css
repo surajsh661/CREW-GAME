@@ -2576,149 +2576,191 @@ body:not(.touch) .attacks {
   }
 }
 
-/* The weapon wheel, the weapon beside health and money, and the thumb button. */
+/* The weapon wheel, the weapon beside health and money, and the thumb button.
+   What is inside them is painted by weapon-art.js and weapon-wheel.js. */
 #armWheel {
   position: absolute;
   inset: 0;
   z-index: 40;
-  display: grid;
-  place-items: center;
   pointer-events: auto;
-  background: radial-gradient(circle at 50% 50%, #0b1c2800 0 24%, #0b1c28b8 72%);
   touch-action: none;
+  -webkit-backdrop-filter: blur(5px) saturate(0.85) brightness(0.86);
+  backdrop-filter: blur(5px) saturate(0.85) brightness(0.86);
+  transition:
+    opacity 0.13s ease-in,
+    transform 0.13s ease-in;
+}
+#armWheel.shut {
+  opacity: 0;
+  pointer-events: none;
+}
+#armWheel.shut canvas {
+  transform: scale(0.94);
+  transition: transform 0.13s ease-in;
 }
 #armWheel[hidden],
 #armUse[hidden] {
   display: none;
 }
-#armWheel svg {
-  width: min(82vmin, 640px);
-  height: min(82vmin, 640px);
-  overflow: visible;
+#armWheel canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 #armWheel [data-arm] {
+  position: absolute;
   cursor: pointer;
-}
-#armWheel text:not([data-own]) {
-  font-family: Body, sans-serif;
-  font-weight: 700;
-  text-anchor: middle;
-  fill: #fff8e9;
-}
-#armWheel .armN {
-  font-size: 17px;
-  paint-order: stroke fill;
-  stroke: #0b1c28;
-  stroke-width: 5px;
-  stroke-linejoin: round;
-  font-variant-numeric: tabular-nums;
-}
-#armWheel .armK {
-  font-size: 14px;
-  font-weight: 800;
-}
-#armWheel text.armK[fill="#241b2f"] {
-  fill: #241b2f;
-}
-#armWheel .armHi {
-  font-family: Hand, Body, sans-serif;
-  font-size: 23px;
-  fill: #ffd466;
-}
-#armWheel .armT {
-  font-size: 23px;
-  font-weight: 800;
-}
-#armWheel .armS {
-  font-size: 14.5px;
-  font-weight: 600;
-  fill: #cfe4ec;
-}
-#armWheel .armS[fill="#ffd466"] {
-  fill: #ffd466;
 }
 #armChip {
   position: relative;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 38px;
-  padding: 2px 11px 2px 7px;
-  overflow: hidden;
+  touch-action: none;
+  display: block;
+  width: 184px;
+  height: 68px;
+  margin: 0 -8px 0 0;
+  padding: 0;
   pointer-events: auto;
   cursor: pointer;
-  color: #fff8e9;
-  background: #102330f0;
-  border: 1px solid #c7e9f339;
-  border-radius: 10px;
-  box-shadow: 0 3px 14px #06152224;
-  font: 700 clamp(12px, 1vw, 15px) Body, sans-serif;
-  font-variant-numeric: tabular-nums;
+  background: none;
+  border: 0;
+  box-shadow: none;
 }
-#armChip b {
-  color: #ffd466;
-  font-size: 1.2em;
+#armChip canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
-#armChip .armIcon {
-  width: 51px;
-  height: 34px;
+#armChip kbd,
+#armWheel kbd {
+  display: inline-block;
+  min-width: 18px;
+  padding: 1px 6px 2px;
+  color: #241b2f;
+  font: 700 12px/15px Body, sans-serif;
+  text-align: center;
+  background: #f3e6cc;
+  border: 2px solid #241b2f;
+  border-radius: 5px;
+  box-shadow: 0 2px 0 #241b2f;
 }
-#armChip .armIcon,
-#armUse .armIcon {
-  filter: drop-shadow(0 0 1px #c7e9f3) drop-shadow(0 0 1px #c7e9f399);
-}
-#armChip.away {
-  opacity: 0.62;
-}
-#armChip.empty b {
-  color: #ff8c7b;
-}
-#armChip.ready span {
-  color: #ffd466;
-}
-#armChip i {
+#armChip kbd {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 3px;
-  background: #ffd466;
-  transform-origin: left;
+  right: 84px;
+  bottom: -9px;
+  pointer-events: none;
+}
+/* Said once: a strip of paper beside the weapon, pointing at it. */
+#armChip span {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 14px);
+  padding: 9px 16px 10px;
+  color: #241b2f;
+  font: 700 17px/21px Body, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  background: #ffbd32;
+  border: 3px solid #241b2f;
+  box-shadow: 4px 4px 0 #241b2f;
+  transform: translateY(-50%) rotate(-1.5deg);
+  animation: armTell 0.35s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+#armChip span[hidden] {
+  display: none;
+}
+#armChip span::after {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  border: 9px solid transparent;
+  border-left: 12px solid #241b2f;
+  transform: translateY(-50%);
+  content: "";
+}
+@keyframes armTell {
+  from {
+    opacity: 0;
+    transform: translate(24px, -50%) rotate(-1.5deg);
+  }
+}
+#armWheel p {
+  position: absolute;
+  right: 3%;
+  bottom: 5%;
+  width: 40%;
+  margin: 0;
+  color: #f3e6cc;
+  font: 500 15px/24px Body, sans-serif;
+  text-align: center;
+  pointer-events: none;
+}
+#armWheel p kbd {
+  margin: 0 2px;
+}
+#armChip:focus-visible {
+  outline: 3px solid #ffd466;
+  outline-offset: 2px;
 }
 #armUse {
   position: absolute;
   right: calc(var(--pad) + 62px);
   bottom: calc(var(--pad) + 88px);
-  width: 78px;
-  height: 78px;
+  width: 82px;
+  height: 82px;
   display: none;
-  place-items: center;
   padding: 0;
-  color: #fff8e9;
-  background: #102330e6;
-  border: 3px solid #ffd466;
+  overflow: hidden;
+  background: #1d1628;
+  border: 4px solid #1d1628;
   border-radius: 50%;
-  box-shadow: 0 3px 14px #06152255;
+  box-shadow:
+    0 0 0 3px #f6e9cf,
+    3px 6px 0 4px #1d1628;
   touch-action: none;
 }
-.touch #armUse:not([hidden]) {
-  display: grid;
+#armUse canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
-#armUse .armIcon {
-  width: 60px;
-  height: 40px;
+.touch #armUse:not([hidden]) {
+  display: block;
 }
 @media (max-width: 760px), (max-height: 600px) {
   #armChip {
-    min-height: 30px;
-    padding: 1px 8px 1px 5px;
+    width: 130px;
+    height: 48px;
+    margin-right: -5px;
   }
-  #armChip .armIcon {
-    width: 39px;
-    height: 26px;
+  #armChip kbd {
+    right: 58px;
+    bottom: -7px;
+    padding: 0 5px 1px;
+    font-size: 11px;
   }
-  #armWheel svg {
-    width: min(94vmin, 640px);
-    height: min(94vmin, 640px);
+  #armChip span {
+    padding: 6px 11px 7px;
+    font-size: 14px;
+    line-height: 17px;
+  }
+  #armWheel p {
+    font-size: 13px;
+    line-height: 20px;
+  }
+}
+@media (max-aspect-ratio: 6/5) {
+  #armWheel p {
+    right: 5%;
+    width: 90%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #armChip span {
+    animation: none;
+  }
+  #armWheel,
+  #armWheel.shut canvas {
+    transition: none;
   }
 }
