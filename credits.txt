@@ -510,23 +510,14 @@ CC0 1.0 Universal
 By marking the work with a CC0 public domain dedication, the creator is giving up their copyright and allowing reusers to distribute, remix, adapt, and build upon the material in any medium or format, even for commercial purposes.
 
 Mission sounds
-Seven short effects used by the missions (src/missions.js). All CC0 1.0.
+Two short effects used by the missions (src/missions.js). All CC0 1.0.
 Converted to MP3 at 96 kbps with Blender's sound mixdown. No other edits.
 
-Kenney · Sci-Fi Sounds, Impact Sounds, Interface Sounds, RPG Audio · CC0 1.0
+Kenney · Impact Sounds, RPG Audio · CC0 1.0
 https://kenney.nl/assets
 OGG and WAV mirrors: github.com/Boyquotes (…-for-godot repositories) and github.com/Calinou
-  msn-blast.mp3   from Sci-Fi Sounds, explosion_crunch_000.ogg
-  msn-rumble.mp3  from Sci-Fi Sounds, low_frequency_explosion_000.ogg
   msn-metal.mp3   from Impact Sounds, impact_metal_heavy_000.ogg
-  msn-yes.mp3     from Interface Sounds, confirmation_001.wav
-  msn-no.mp3      from Interface Sounds, error_004.wav
   msn-paper.mp3   from RPG Audio, book_flip_1.ogg
-
-rubberduck · 100 CC0 SFX · CC0 1.0
-https://opengameart.org/content/100-cc0-sfx
-100-CC0-SFX.zip · SHA256 a5c135878c132f1c59cca54e60061c296cd0ac27ad031ca2c41b8cd5cab3c706
-  msn-crack.mp3   from explosion.ogg
 
 
 Small plants of the Aravali hills (src/aravali-kit.js, assets/aravali-plants.webp)
@@ -538,6 +529,8 @@ https://creativecommons.org/publicdomain/zero/1.0/
 Used: the shapes Fern_1, Clover_2, Flower_3_Group, Plant_1 and Mushroom_Common,
 and the pictures Leaves, Flowers and Mushrooms, made smaller, joined into one
 sheet and repainted in the game.
+Also used, reshaped: Rock_Medium_1, Rock_Medium_2 and Rock_Medium_3, built
+into src/aravali-stones.js (three of its six boulders).
 
 Every other plant in the hills is made in src/aravali-plants.js.
 
@@ -752,6 +745,15 @@ Source archive SHA256 ea111fbf21c2b0130a45af0152841991e3f365a8e78fcd0ff7bca8dea2
 Shiba Inu, Ultimate Animated Animals
 https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/animals_pack/ShibaInu.glb
 Source GLB SHA256 4c8d4d9361a3abd4ef08a9a09aeabf1eb5d4cbddfd4ce271aacf64a254f1dbc1
+
+
+Sound effects
+The files in assets/sfx were made with ElevenLabs Sound Effects
+(model eleven_text_to_sound_v3) from written descriptions, on the studio's
+own account: kerbs, blows, falls, crashes, glass, doors, horns, guns, blasts,
+boats, helicopters, planes, whistle, siren, wood, cloth, shouts and animals.
+They were cut, levelled and saved as mono AAC at 64 kbps.
+https://elevenlabs.io/sound-effects
 
 
 Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
