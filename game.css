@@ -1,18 +1,22 @@
 @font-face {
   font-family: Hand;
   src: url(assets/kalam.woff2);
+  font-display: swap;
 }
 @font-face {
   font-family: Pixel;
   src: url(assets/pixelify-sans.woff2);
+  font-display: swap;
 }
 @font-face {
   font-family: Body;
   src: url(assets/space-grotesk.woff2);
+  font-display: swap;
 }
 @font-face {
   font-family: Action;
   src: url(assets/bangers.woff2);
+  font-display: swap;
 }
 :root {
   --ink: #202238;
@@ -2764,3 +2768,922 @@ body:not(.touch) .attacks {
     transition: none;
   }
 }
+
+/* The front of the game: main page, characters, options, controls, credits.
+   src/front.js. The loading screen has its look in index.html, because it has
+   to stand before this file is here. */
+.front {
+  position: absolute;
+  inset: 0;
+  z-index: 45;
+  overflow: hidden;
+  background: #241b2f;
+  color: #f3e6cc;
+  font: 18px/1.4 Body, system-ui;
+  --m: clamp(20px, 4vw, 76px);
+}
+.front ~ #modal {
+  z-index: 46;
+}
+.front svg {
+  width: auto;
+  height: auto;
+}
+.front h2,
+.front h3,
+.front p,
+.front dl,
+.front dd,
+.front ul {
+  margin: 0;
+  padding: 0;
+}
+.front small {
+  font: 500 14.5px/1.35 Body, system-ui;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.front button {
+  background: none;
+  text-align: left;
+  padding: 0;
+}
+.front button:active {
+  transform: none !important;
+}
+.front button:focus,
+.front button:focus-visible {
+  outline: none;
+}
+/* the street, one box of the picture's own shape that always covers the page */
+.frStage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(104vw, 185vh);
+  aspect-ratio: 1562 / 878;
+  transform: translate(-50%, -50%);
+  --mx: 0;
+  --my: 0;
+}
+.frStage img {
+  position: absolute;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.frKey {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: translate(calc(var(--mx) * -1.1%), calc(var(--my) * -0.8%));
+}
+.frLead {
+  left: 62.1%;
+  top: 34.6%;
+  width: 18.1%;
+  transform: translate(calc(var(--mx) * -14%), calc(var(--my) * -1.6%));
+}
+/* the painted slab the words stand on */
+.frSlab {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: max(46vw, 73vh);
+  --cut: 78%;
+}
+.frSlab,
+.frSlab::before,
+.frSlab::after {
+  background: #1e8f8a;
+  clip-path: polygon(0 0, 100% 0, var(--cut) 100%, 0 100%);
+}
+.frSlab::before,
+.frSlab::after {
+  content: "";
+  position: absolute;
+  inset: 0 1.1vw 0 0;
+  background: #f08a1c;
+}
+.frSlab::after {
+  inset: 0 2.6vw 0 0;
+  background: #241b2f;
+}
+.frSill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(max(46vw, 73vh) - 2.6vw);
+  clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%);
+}
+.front:not([data-page="main"]) .frSill {
+  width: calc(max(80vw, 110vh) - 2.6vw);
+  clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+}
+.frSill svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 27vh;
+}
+.front:not([data-page="main"]) .frLead {
+  opacity: 0;
+}
+.frMain {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: max(46vw, 73vh);
+  padding: 4.5vh 0 0 var(--m);
+  display: flex;
+  flex-direction: column;
+}
+.frMain h1 {
+  margin: 0 0 1.6vh;
+}
+.front .frMain .frMark {
+  display: block;
+  width: min(37vw, 64vh);
+  height: auto;
+}
+.frSay {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.frMenu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.frMenu button {
+  position: relative;
+  isolation: isolate;
+  padding: 0.12em 1em 0.08em 0.42em;
+  margin-left: -0.42em;
+  font: clamp(25px, 5.7vh, 64px) / 1.18 Action, Impact, system-ui;
+  letter-spacing: 0.035em;
+  color: #fff6e0;
+}
+.frMenu .frBig {
+  font-size: clamp(32px, 7.6vh, 86px);
+  line-height: 1.08;
+}
+.frMenu small {
+  display: block;
+  margin: 0 0 0.35em;
+  font: 600 clamp(15px, 2.1vh, 20px) / 1.35 Body, system-ui;
+  letter-spacing: 0;
+  color: #ffd98a;
+}
+/* where you are: a stroke of marigold paint, uneven at the ends */
+.frMenu button::before,
+.frGo button::before,
+.frBack::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #f5b921;
+  clip-path: polygon(0.6% 8%, 60% 2%, 98% 9%, 96% 34%, 100% 52%, 96.5% 90%, 40% 98%, 1.4% 92%, 2.4% 60%, 0 40%);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.14s ease-out;
+}
+.front .frGo .frBig.frHere {
+  background: none;
+}
+.front .frHere::before {
+  transform: none;
+}
+.front button.frHere,
+.front button.frHere small {
+  color: #241b2f;
+}
+.frGoogle {
+  margin-top: 1vh;
+  max-width: 30em;
+  font-size: 15px;
+}
+.frGoogle button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  background: #fff;
+  color: #241b2f;
+  font-weight: 700;
+}
+.frGoogle button.frHere {
+  outline: 4px solid #f5b921;
+}
+.frGoogle svg {
+  width: 20px;
+  height: 20px;
+}
+.frFoot {
+  position: absolute;
+  right: 2.4vw;
+  bottom: 2.6vh;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 16px 7px 10px;
+  background: #241b2f;
+  color: #fff6e0;
+  font-weight: 700;
+  font-size: 16px;
+}
+.frFoot img {
+  height: 34px;
+  width: auto;
+}
+.frHint {
+  position: absolute;
+  left: var(--m);
+  bottom: 2.8vh;
+  font-size: 15px;
+  font-weight: 600;
+  color: #e6d6e8;
+}
+.front kbd {
+  display: inline-block;
+  min-width: 1.9em;
+  margin-right: 0.45em;
+  padding: 0.1em 0.45em;
+  background: #f3e6cc;
+  color: #241b2f;
+  border-radius: 5px;
+  box-shadow: 0 3px 0 #a58f74;
+  font: 700 0.92em/1.5 Body, system-ui;
+  text-align: center;
+}
+.frHint kbd:not(:first-child) {
+  margin-left: 1.4em;
+}
+.touch .frHint {
+  display: none;
+}
+/* options, controls, credits */
+.front:not([data-page="main"]) .frSlab {
+  width: max(80vw, 110vh);
+  --cut: 88%;
+}
+.frSheet {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: min(100vw, max(70vw, 96vh));
+  padding: 4.5vh 3vw 8vh var(--m);
+  display: flex;
+  flex-direction: column;
+}
+.frSheet header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 2.4vh;
+}
+.frSheet h2 {
+  font: clamp(42px, 9vh, 92px) / 0.95 Action, Impact, system-ui;
+  letter-spacing: 0.03em;
+  color: #f5b921;
+}
+.front .frBack {
+  position: relative;
+  isolation: isolate;
+  padding: 0.2em 0.8em 0.15em 0.6em;
+  font: clamp(21px, 3.2vh, 30px) / 1.2 Action, Impact, system-ui;
+  letter-spacing: 0.04em;
+  color: #fff6e0;
+}
+.frBody {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  outline: none;
+  padding: 4px 14px 4px 4px;
+  scrollbar-color: #f08a1c #3d3050;
+}
+.front h3 {
+  font: clamp(20px, 2.9vh, 28px) / 1.2 Action, Impact, system-ui;
+  letter-spacing: 0.05em;
+  color: #6fd6cd;
+}
+.frRows section + section {
+  margin-top: 1.1vh;
+}
+.frRow {
+  display: grid;
+  grid-template-columns: minmax(200px, 0.8fr) minmax(300px, 1.2fr);
+  align-items: center;
+  gap: 24px;
+  padding: 0.3vh 0;
+}
+.frName b {
+  display: block;
+  font-size: clamp(17px, 2.4vh, 22px);
+  color: #fff6e0;
+}
+.frName small {
+  display: block;
+  font-size: 14.5px;
+  color: #dccbe2;
+}
+.frValue {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 38px;
+  padding: 3px 4px;
+  outline: none;
+  cursor: pointer;
+}
+.frValue > b {
+  font: 25px/1 Action, Impact, system-ui;
+  color: #ffd98a;
+  min-width: 1.6em;
+}
+.front .frValue:focus {
+  background: none;
+}
+.front .frValue.frHere {
+  outline: 4px solid #fff6e0;
+}
+.frRow:has(.frHere) .frName b {
+  color: #f5b921;
+}
+.frPick {
+  display: flex;
+  flex: 1;
+  gap: 5px;
+}
+.frPick i {
+  flex: 1;
+  padding: 0.42em 0.3em 0.36em;
+  background: #46375c;
+  color: #fff6e0;
+  font: 700 clamp(14px, 1.9vh, 17px) / 1.25 Body, system-ui;
+  text-align: center;
+  clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+}
+.frPick i:hover {
+  background: #64507f;
+}
+.frPick i.on {
+  background: #f5b921;
+  color: #241b2f;
+}
+.frLevel {
+  display: flex;
+  flex: 1;
+  height: 34px;
+}
+.frLevel i {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+}
+.frLevel i::before {
+  content: "";
+  width: calc(100% - 5px);
+  height: 40%;
+  background: #46375c;
+  transform: skewX(-10deg);
+}
+.frLevel i:hover::before {
+  background: #64507f;
+}
+.frLevel i.on::before {
+  background: #f5b921;
+}
+.frLevel i:nth-child(2)::before { height: 46%; }
+.frLevel i:nth-child(3)::before { height: 53%; }
+.frLevel i:nth-child(4)::before { height: 60%; }
+.frLevel i:nth-child(5)::before { height: 66%; }
+.frLevel i:nth-child(6)::before { height: 73%; }
+.frLevel i:nth-child(7)::before { height: 80%; }
+.frLevel i:nth-child(8)::before { height: 86%; }
+.frLevel i:nth-child(9)::before { height: 93%; }
+.frLevel i:nth-child(10)::before { height: 100%; }
+.frKeys {
+  columns: 2;
+  column-gap: 4vw;
+}
+.frKeys section {
+  break-inside: avoid;
+  margin-bottom: 3vh;
+}
+.frKeys ul {
+  list-style: none;
+}
+.frKeys li {
+  display: grid;
+  grid-template-columns: 148px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 5px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff6e0;
+}
+.frCaps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 0;
+}
+.frCaps i {
+  margin: 0 0.6em 0 0.15em;
+  font: 14px Body, system-ui;
+  color: #dccbe2;
+}
+.front kbd.padA { background: #2fa862; }
+.front kbd.padB { background: #f2668f; }
+.front kbd.padX { background: #69a8e8; }
+.front kbd.padY { background: #f5b921; }
+.front .frPadArt {
+  display: block;
+  width: min(330px, 80%);
+  margin: 10px 0 12px;
+}
+.front .frLogo {
+  height: 15vh;
+  width: auto;
+  margin-bottom: 3vh;
+}
+.frRoll > div {
+  display: grid;
+  grid-template-columns: 11em minmax(0, 32em);
+  gap: 20px;
+  padding: 1.1vh 0;
+}
+.frRoll dt {
+  font: 24px/1.2 Action, Impact, system-ui;
+  letter-spacing: 0.04em;
+  color: #6fd6cd;
+}
+.frRoll dd {
+  font-size: clamp(17px, 2.4vh, 21px);
+  font-weight: 600;
+  color: #fff6e0;
+}
+/* the characters */
+.frMood {
+  position: absolute;
+  inset: 0;
+  background: var(--tone);
+  overflow: hidden;
+}
+.frRay,
+.frRay::before,
+.frRay::after {
+  position: absolute;
+  inset: 0;
+  background: var(--dark);
+  clip-path: polygon(0 58%, 100% 30%, 100% 100%, 0 100%);
+}
+.frRay::before,
+.frRay::after {
+  content: "";
+  background: var(--light);
+  clip-path: polygon(0 58%, 100% 30%, 100% 31.6%, 0 60.4%);
+}
+.frRay::after {
+  background: #241b2f;
+  clip-path: polygon(0 92%, 100% 84%, 100% 100%, 0 100%);
+}
+.frHindi {
+  position: absolute;
+  left: 2vw;
+  top: -1vh;
+  font: 800 34vh/1.15 "Devanagari MT", "Kohinoor Devanagari", "Nirmala UI", "Noto Sans Devanagari", system-ui;
+  white-space: nowrap;
+  color: var(--dark);
+}
+.frCrew {
+  position: absolute;
+  inset: 0;
+}
+.front .frFig {
+  position: absolute;
+  bottom: 3vh;
+  height: 66vh;
+  transform: translateX(-50%);
+  transition: filter 0.15s;
+}
+.front .frFig:active {
+  transform: translateX(-50%) !important;
+}
+.frFig img {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+.frFig:hover {
+  filter: drop-shadow(0 0 7px var(--light));
+}
+.front .at0 {
+  left: 33vw;
+  height: 94vh;
+  bottom: 1vh;
+  z-index: 3;
+  animation: frIn 0.24s ease-out;
+}
+.front .at0 img {
+  filter: drop-shadow(0 0 0.5px #241b2f) drop-shadow(10px 8px 0 var(--dark));
+}
+.front .at1 { left: 52vw; bottom: 9vh; z-index: 2; }
+.front .at2 { left: 21.5vw; bottom: 15vh; height: 52vh; z-index: 1; }
+.front .at3 { left: 12vw; bottom: 9vh; z-index: 2; }
+@keyframes frIn {
+  from { transform: translateX(-44%); opacity: 0; }
+}
+.frWho {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: max(41vw, 500px);
+  padding: 5vh var(--m) 5vh 8.6vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  isolation: isolate;
+  color: #fff6e0;
+  z-index: 4;
+}
+.frWho::before,
+.frWho::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #f5b921;
+  clip-path: polygon(21% 0, 100% 0, 100% 100%, 0 100%);
+}
+.frWho::after {
+  inset: 0 0 0 0.9vw;
+  background: #241b2f;
+}
+.front .frWho > small {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--light);
+}
+.frWho h2 {
+  font: clamp(56px, 13vh, 132px) / 0.92 Action, Impact, system-ui;
+  letter-spacing: 0.02em;
+}
+.frWho > p {
+  margin: 1vh 0 2vh;
+  font-size: clamp(17px, 2.5vh, 23px);
+  font-weight: 600;
+  color: var(--light);
+}
+.frWho dl > div {
+  padding: 0.85vh 0;
+  border-top: 2px solid #56446c;
+  display: grid;
+  grid-template-columns: 7.4em 1fr;
+  gap: 12px;
+}
+.frWho dt {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.7;
+  color: #dccbe2;
+}
+.frWho dd b {
+  display: block;
+  font-size: clamp(17px, 2.3vh, 21px);
+}
+.frWho dd span {
+  display: block;
+  font-size: 15px;
+  color: #f3e6cc;
+}
+.frGo {
+  margin-top: 2vh;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+}
+.front .frGo button {
+  position: relative;
+  isolation: isolate;
+  padding: 0.24em 0.8em 0.18em 0.6em;
+  font: clamp(20px, 3vh, 28px) / 1.2 Action, Impact, system-ui;
+  letter-spacing: 0.04em;
+}
+.front .frGo .frBig {
+  flex-basis: 100%;
+  font-size: clamp(30px, 5.4vh, 54px);
+  background: #46375c;
+}
+.front .frTurn {
+  position: absolute;
+  bottom: 40vh;
+  width: 58px;
+  height: 78px;
+  z-index: 5;
+}
+.frTurn svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.frTurn path {
+  fill: none;
+  stroke: #fff6e0;
+  stroke-width: 8;
+  paint-order: stroke;
+}
+.frTurn:hover path {
+  stroke: #f5b921;
+}
+.front .frPrev { left: 1.4vw; }
+.front .frNext { left: 56vw; }
+.front[data-from="pause"] {
+  background: none;
+}
+/* the pause menu, in the same hand */
+#modal:not(:empty):has(.frPause) {
+  display: block;
+  background: none;
+  backdrop-filter: none;
+}
+#modal .frPause {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: max(42vw, 62vh);
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 4vh 9vw 3vh clamp(20px, 4vw, 76px);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: #fff6e0;
+  text-align: left;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill='%231e8f8a' d='M0 0H100L82 100H0z'/%3E%3Cpath fill='%23f08a1c' d='M0 0H97.4L79.4 100H0z'/%3E%3Cpath fill='%23241b2f' d='M0 0H94L76 100H0z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  gap: 0;
+  animation: none;
+  overflow: hidden auto;
+  scrollbar-width: none;
+}
+#modal .frPause h2 {
+  margin: 0 0 1.4vh;
+  font: clamp(38px, 9vh, 92px) / 1 Action, Impact, system-ui;
+  color: #f5b921;
+}
+#modal .frPause > small {
+  font: 600 16px/1.4 Body, system-ui;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #ffd98a;
+}
+#modal .frPause .audiofile,
+#modal .frPause .btn {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: auto;
+  min-height: 0;
+  margin: 0 0 0 -0.42em;
+  padding: 0.12em 0.9em 0.06em 0.42em;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: #fff6e0;
+  font: clamp(19px, 4.1vh, 46px) / 1.2 Action, Impact, system-ui;
+  letter-spacing: 0.035em;
+  text-align: left;
+}
+#modal .frPause .audiofile:hover,
+#modal .frPause .btn:focus,
+#modal .frPause .btn:hover {
+  outline: none;
+  color: #241b2f;
+  background: #f5b921;
+  clip-path: polygon(0.6% 8%, 60% 2%, 98% 9%, 96% 34%, 100% 52%, 96.5% 90%, 40% 98%, 1.4% 92%, 2.4% 60%, 0 40%);
+}
+@media (max-height: 860px) and (min-aspect-ratio: 1/1) {
+  .frSheet {
+    padding: 3vh 3vw 7.6vh var(--m);
+  }
+  .frSheet header {
+    margin-bottom: 0.6vh;
+  }
+  .frRows h3 {
+    font-size: 18px;
+  }
+  .frName b {
+    font-size: 17px;
+    line-height: 1.2;
+  }
+  .front .frName small {
+    font-size: 13.5px;
+    line-height: 1.2;
+  }
+  .frValue {
+    min-height: 32px;
+  }
+  .frLevel {
+    height: 27px;
+  }
+  .frPick i {
+    padding: 0.25em 0.3em 0.2em;
+  }
+}
+/* a phone held upright: the street on top, the words below */
+@media (max-aspect-ratio: 1/1) {
+  .frStage {
+    top: 0;
+    width: 124vh;
+    transform: translate(-70%, -17%);
+  }
+  .frSlab,
+  .front:not([data-page="main"]) .frSlab {
+    inset: auto 0 0 0;
+    width: 100%;
+    height: 61%;
+  }
+  .frSlab,
+  .frSlab::before,
+  .frSlab::after {
+    clip-path: polygon(0 11%, 100% 0, 100% 100%, 0 100%);
+  }
+  .frSlab::before { inset: 8px 0 0 0; }
+  .frSlab::after { inset: 20px 0 0 0; }
+  .frMain {
+    inset: auto 0 0 0;
+    width: 100%;
+    height: 72%;
+    padding: 0 24px 14px;
+  }
+  .frMenu button {
+    font-size: min(5vh, 11vw);
+  }
+  .frMenu .frBig {
+    font-size: min(6.2vh, 14vw);
+  }
+  .front .frMain .frMark {
+    width: min(70vw, 36vh);
+  }
+  .frFoot {
+    top: 14px;
+    right: 14px;
+    bottom: auto;
+    font-size: 14px;
+  }
+  .frFoot img {
+    height: 26px;
+  }
+  .frHint {
+    display: none;
+  }
+  .frSill {
+    display: none;
+  }
+  .front:not([data-page="main"]) .frSlab {
+    height: 100%;
+    clip-path: none;
+    background: #241b2f;
+  }
+  .front:not([data-page="main"]) .frSlab::before,
+  .front:not([data-page="main"]) .frSlab::after {
+    display: none;
+  }
+  .frSheet {
+    width: 100%;
+    padding: 20px 20px 20px;
+  }
+  .frRow {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .frPick i {
+    padding: 0.7em 0;
+    font-size: 13.5px;
+  }
+  .frKeys {
+    columns: 1;
+  }
+  .frRoll > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .frHindi {
+    font-size: 19vh;
+  }
+  .front .at0 { left: 50vw; height: 56vh; bottom: 43vh; }
+  .front .at1 { left: 86vw; height: 38vh; bottom: 48vh; }
+  .front .at2 { display: none; }
+  .front .at3 { left: 14vw; height: 38vh; bottom: 48vh; }
+  .frWho {
+    top: auto;
+    width: 100%;
+    height: 52vh;
+    padding: 5vh 22px 14px;
+    justify-content: flex-start;
+    overflow: auto;
+  }
+  .frWho::before,
+  .frWho::after {
+    position: fixed;
+    top: auto;
+    height: 52vh;
+    clip-path: polygon(0 9%, 100% 0, 100% 100%, 0 100%);
+  }
+  .frWho::after {
+    inset: auto 0 -8px 0;
+  }
+  .frWho h2 {
+    font-size: 58px;
+  }
+  .frGo {
+    position: sticky;
+    bottom: -14px;
+    margin-top: 0;
+    padding: 8px 0 12px;
+    background: #241b2f;
+    flex-shrink: 0;
+  }
+  .frPick {
+    gap: 2px;
+  }
+  .frWho > p {
+    margin: 4px 0 8px;
+    font-size: 16px;
+  }
+  .frWho dl > div {
+    padding: 5px 0;
+  }
+  .front .frTurn { bottom: 62vh; }
+  .front .frNext { left: auto; right: 6px; }
+}
+/* a phone on its side */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .frMenu {
+    display: grid;
+    grid-template-columns: 132px auto;
+    justify-content: start;
+  }
+  .frMenu .frBig {
+    grid-column: 1 / -1;
+  }
+  .frHint {
+    display: none;
+  }
+  .frWho dd span {
+    display: none;
+  }
+  .frWho {
+    width: 52vw;
+    padding-left: 11.8vw;
+  }
+  .front .at0 { left: 27vw; }
+  .front .at1 { left: 42vw; }
+  .front .frNext { left: 43vw; }
+  .front .frTurn { width: 38px; height: 54px; }
+  .frMenu .frBig {
+    justify-self: start;
+  }
+  .frFoot span {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frStage img,
+  .front .at0 {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* Where you are: a lower third that comes and goes (place-card.js). */
+.noPlaceTitle .worldtop .plaque { display: none; }
+.noPlaceTitle .worldtop .corner { margin-left: auto; }
+#placeCard {
+  position: absolute;
+  left: calc(var(--pad) + 6px);
+  bottom: calc(clamp(184px, 27vh, 256px) + 106px); /* always above the round map: radarCity() in navigation.js */
+  display: grid;
+  grid-template-columns: 4px auto;
+  column-gap: 14px;
+  color: #fff4df;
+  text-shadow: 0 2px 10px #0009;
+  opacity: 0;
+  transform: translateX(-18px);
+  transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+  z-index: 4;
+}
+#placeCard i { grid-row: 1 / 3; background: #f3cc77; border-radius: 2px; }
+#placeCard b { font: 700 clamp(22px, 3vw, 42px) Body; line-height: 1.1; }
+#placeCard small { font: 500 clamp(13px, 1.2vw, 17px) Body; letter-spacing: 0; text-transform: none; opacity: 0.85; }
+#placeCard.show { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { #placeCard { transition: opacity 0.2s; transform: none; } }
+@media (max-width: 719px) { #placeCard { bottom: 316px; } #toast.below { bottom: 392px; top: auto; } }

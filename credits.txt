@@ -262,6 +262,12 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 
+Basis Universal texture transcoder (assets/basis)
+Copyright (c) Binomial LLC. Licensed under the Apache License, Version 2.0.
+The full licence text is in assets/basis/LICENSE.txt.
+https://github.com/BinomialLLC/basis_universal
+
+
 /*
  * Copyright (c) 2015 cannon.js Authors
  *
@@ -460,6 +466,10 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 
+Road, wall, brick, grass and cloth surfaces are redrawn from materials by LivePBR,
+released under CC0 1.0 (public domain).
+
+
 The Missing Frames uses the MakeHuman community HM08 base mesh, the
 MakeHuman default skeleton and skin weights, and two adult macro targets.
 These individual assets are marked CC0 in the upstream source.
@@ -520,6 +530,36 @@ OGG and WAV mirrors: github.com/Boyquotes (…-for-godot repositories) and githu
   msn-paper.mp3   from RPG Audio, book_flip_1.ogg
 
 
+Metro station parts (src/metro-open.js)
+
+"Metro Platform Hall" and "Metro Ticket Hall with Gates" by vinish.dev
+https://vinish.dev/free-3d-models/
+CC BY 4.0 (Creative Commons Attribution 4.0 International)
+https://creativecommons.org/licenses/by/4.0/
+Changed for this game: the shapes Help_Point, Tunnel_Signal, Info_Kiosk and
+Coffee_Kiosk only, packed small by scripts/metro-parts.cjs, repainted in the
+game's own paints with its fine line. Their pictures and words are not used.
+
+Everything else in the metro is made for this game in src/metro-*.js.
+
+
+Metro sounds (assets/sfx: train-metro-*, bell-metro, amb-metro-*)
+
+Five recordings made in the Delhi Metro, from freesound.org, all CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/), so no credit is asked:
+
+rajiv-chowk-announcements  SoundEnsemble  https://freesound.org/s/510199/
+metro-exterior-vaishali    kalhan         https://freesound.org/s/620300/
+metro-departs              kalhan         https://freesound.org/s/547729/
+metro-interior             kalhan         https://freesound.org/s/620299/
+vaishali-station           kalhan         https://freesound.org/s/547672/
+
+Cut, filtered, levelled and looped by scripts/metro-sounds.cjs, mono AAC at
+64 kbps. The announcements heard far off in amb-metro-voice belong to the
+metro and its voice artists; it is station background only, and it falls
+silent as soon as the game's own announcements are plugged in.
+
+
 Small plants of the Aravali hills (src/aravali-kit.js, assets/aravali-plants.webp)
 
 Stylized Nature MegaKit, free Standard version, by Quaternius
@@ -531,6 +571,18 @@ and the pictures Leaves, Flowers and Mushrooms, made smaller, joined into one
 sheet and repainted in the game.
 Also used, reshaped: Rock_Medium_1, Rock_Medium_2 and Rock_Medium_3, built
 into src/aravali-stones.js (three of its six boulders).
+Also used, for the plants of the Awfis office: the leaves of Plant_1,
+Plant_1_Big and Fern_1, cut out along the picture Leaves by
+scripts/omnia/leaves.py into src/awfis-leaves.js. The pictures themselves are
+not used there.
+
+Tiny Treats House Plants 1.0, free set, by Isa Lousberg
+https://tinytreats.itch.io/house-plants (www.isalousberg.com)
+CC0 1.0 Universal (CC0 1.0) Public Domain Dedication
+https://creativecommons.org/publicdomain/zero/1.0/
+Used, in the same file: the leaves and stalks of monstera_plant_large,
+monstera_plant_small and sansevieria_plant_large, and the leaves of
+pothos_vine_medium_B, their upper sides only, thinned and repainted.
 
 Every other plant in the hills is made in src/aravali-plants.js.
 
@@ -745,6 +797,36 @@ Source archive SHA256 ea111fbf21c2b0130a45af0152841991e3f365a8e78fcd0ff7bca8dea2
 Shiba Inu, Ultimate Animated Animals
 https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/animals_pack/ShibaInu.glb
 Source GLB SHA256 4c8d4d9361a3abd4ef08a9a09aeabf1eb5d4cbddfd4ce271aacf64a254f1dbc1
+
+
+Rooftop running (src/roof-run.js, src/roof-clips.js)
+
+The rule for finding a ledge (look ahead, then down from above) follows
+"Godot 4 parkour" by Gabbagen, used under this licence:
+
+MIT License
+
+Copyright (c) 2024 Gabbagen
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The body movements are from Mesh2Motion, CC0 1.0 (see mesh2motion.txt).
 
 
 Sound effects
