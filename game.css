@@ -3685,5 +3685,11 @@ body:not(.touch) .attacks {
 #placeCard b { font: 700 clamp(22px, 3vw, 42px) Body; line-height: 1.1; }
 #placeCard small { font: 500 clamp(13px, 1.2vw, 17px) Body; letter-spacing: 0; text-transform: none; opacity: 0.85; }
 #placeCard.show { opacity: 1; transform: none; }
+/* Not over the map, a page, or the screens before the city. */
+body:has(#modal > *) #placeCard, body:has(#ui .build) #placeCard { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { #placeCard { transition: opacity 0.2s; transform: none; } }
 @media (max-width: 719px) { #placeCard { bottom: 316px; } #toast.below { bottom: 392px; top: auto; } }
+
+.mission:empty {
+  display: none;
+}
