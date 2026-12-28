@@ -306,6 +306,16 @@ encoded as a 44.1 kHz stereo MP3 at 128 kbps with gapless metadata.
 https://opengameart.org/sites/default/files/chilllofir-loop.ogg
 Source SHA-256 ccaa02bb60310146f1fa3b1c70be0a5a57f0674b9c4944a22b85b0c03e932cdb
 
+Second day piece · assets/bombay-summer.m4a
+
+"Bombay Summer" by Shane Ivers, Silverman Sound
+https://www.silvermansound.com/free-music/bombay-summer
+Licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+
+Re-encoded from the 320 kbps MP3 to 128 kbps AAC; the music itself is unchanged.
+Source SHA-256 starts fe8be08bc5f1ad51.
+
 
 Poly Haven · CC0 1.0 · https://polyhaven.com/license
 Asphalt 02, Brick Wall 001, White Stucco, Concrete Panels and Concrete Pavement. Colour and OpenGL normal maps, 1K.
