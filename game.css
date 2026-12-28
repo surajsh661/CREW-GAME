@@ -3693,3 +3693,14 @@ body:has(#modal > *) #placeCard, body:has(#ui .build) #placeCard { visibility: h
 .mission:empty {
   display: none;
 }
+
+.mission .shootTime {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  color: #ffd673;
+  font-variant-numeric: tabular-nums;
+  font-size: .94em;
+}
+.mission .shootTime.urgent { color: #ff9a82; }

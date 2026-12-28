@@ -1085,6 +1085,20 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
+Rain and thunder · Caesar · Sundbyberg, Sweden · 27 August 2006
+Field recording dedicated to the public domain worldwide by its creator.
+https://commons.wikimedia.org/wiki/File:Rain_and_thunder.ogg
+
+Original Ogg
+https://upload.wikimedia.org/wikipedia/commons/4/42/Rain_and_thunder.ogg
+
+Commons MP3 transcode
+https://upload.wikimedia.org/wikipedia/commons/transcoded/4/42/Rain_and_thunder.ogg/Rain_and_thunder.ogg.mp3
+
+scripts/import-thunder.py extracts a short stereo excerpt, fades its edges
+and encodes the result as assets/thunder.mp3 for local playback.
+
+
 Transport recordings
 
 Freesound lists all ten source recordings under CC0 1.0.
@@ -1134,6 +1148,12 @@ https://freesound.org/people/craigsmith/sounds/675466/
 tire-skid.mp3
 G39-21-Tire Squeals.wav by craigsmith
 https://freesound.org/people/craigsmith/sounds/438638/
+
+horn-bike.mp3, horn-scooter.mp3, horn-auto.mp3 and horn-rickshaw.mp3
+Four separate honks from Ext Mumbai City Traffic Ambience.wav by seventhsamurai
+https://freesound.org/people/seventhsamurai/sounds/585731/
+CC0 1.0. Trimmed from the game's licensed ambience, denoised, filtered,
+faded, levelled and encoded. Vehicle assignments are for the fictional fleet.
 
 
 The drawn faces of the cast start from the head of a VRoid Studio sample
