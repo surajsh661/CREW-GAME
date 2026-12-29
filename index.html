@@ -62,7 +62,7 @@
       }
     </script>
   <script>if(!window.pcOnly){(async()=>{
-const parts=[["parts/code-45424b1762.bin",57676],["parts/three.min-b78df1dfc2.bin",141270],["parts/code-283f9e2b27.bin",91522],["parts/mannequin-aa78ea9e44.bin",355028],["parts/code-b4bd5ae7b6.bin",524734],["parts/mandi-mesh-d552aaa43as.bin",144386,1],["parts/code-107b9517fd.bin",88126],["parts/trike-models-06a2e8ef02s.bin",189064,1],["parts/code-8e0f809591.bin",137356],["parts/code-d1fee7fab1.bin",1156073],["parts/crowd-models-cb3f608107.bin",5080090],["parts/code-7e8135d566.bin",52526],["parts/facade-models-0fe645e496s.bin",127833,1],["parts/code-82dfe84282.bin",12689],["parts/future-models-92b54d8295s.bin",141778,1],["parts/office-models-56b1231ca2s.bin",62420,1],["parts/basti-models-322baeee6bs.bin",111131,1],["parts/code-582bc43722.bin",55574],["parts/mandi-hd-models-1dc4567cb5s.bin",5831323,1],["parts/code-61ee0c18b6.bin",77991],["parts/sport-models-7fdfaaa7c8s.bin",1144758,1],["parts/code-dfdeb9b743.bin",8296],["parts/delhi-models-0d03b408abs.bin",3062163,1],["parts/code-a8d4db0bf5.bin",38210],["parts/army-models-68972bc5fas.bin",936750,1],["parts/code-e005b0f2b9.bin",576821],["parts/greenery-models-780c4092a4s.bin",196310,1],["parts/code-4420ccc7be.bin",2461780]],total=parts.reduce((n,p)=>n+p[1],0),box=document.getElementById("load");
+const parts=[["parts/code-fdb6392d83.bin",57715,0],["parts/three.min-b78df1dfc2.bin",141270,0],["parts/code-283f9e2b27.bin",91522,0],["parts/mannequin-aa78ea9e44.bin",355028,0],["parts/code-89a2bd29ed.bin",526528,0],["parts/mandi-mesh-d552aaa43as.bin",144386,1],["parts/code-107b9517fd.bin",88126,0],["parts/trike-models-06a2e8ef02s.bin",189064,1],["parts/code-307d861e77.bin",137755,0],["parts/code-427b908c73.bin",1156886,0],["parts/code-c0bd27aac7.bin",52594,0],["parts/facade-models-0fe645e496s.bin",127833,1],["parts/code-82dfe84282.bin",12689,0],["parts/future-models-92b54d8295s.bin",141778,1],["parts/office-models-56b1231ca2s.bin",62420,1],["parts/basti-models-322baeee6bs.bin",111131,1],["parts/code-582bc43722.bin",55574,0],["parts/code-61ee0c18b6.bin",77991,0],["parts/code-dfdeb9b743.bin",8296,0],["parts/code-a8d4db0bf5.bin",38210,0],["parts/code-a9bcac9bf5.bin",577361,0],["parts/greenery-models-780c4092a4s.bin",196310,1],["parts/code-1a9b9b459f.bin",2466914,0]],city=[["parts/crowd-models-cb3f608107.bin",5080090,0,"crowdModels",127,6750426],["parts/mandi-hd-models-1dc4567cb5s.bin",5831323,1,"mandiHdModels",97,15434210],["parts/sport-models-7fdfaaa7c8s.bin",1144758,1,"sportModels",403,3529925],["parts/delhi-models-0d03b408abs.bin",3062163,1,"delhiModels",188,11106046],["parts/army-models-68972bc5fas.bin",936750,1,"armyModels",95,3485747]],bytes=list=>list.reduce((n,p)=>n+p[1],0),total=bytes(parts),box=document.getElementById("load");
 // The screen itself is in index.html; here it is told how far the download is.
 const bar=box.querySelector(".frLine i"),part=box.querySelector(".frPart"),say=box.querySelector(".frTip"),stops=box.querySelectorAll(".frLine span");
 let got=0,best=0;const show=()=>{best=Math.max(best,Math.min(1,got/total));bar.style.transform="scaleX("+best+")";part.textContent=Math.floor(best*100)+"%";stops.forEach((s,i)=>s.classList.toggle("on",best>=i/5-.001));say.textContent=got<total?(best*total/1e6).toFixed(0)+" of "+(total/1e6).toFixed(0)+" MB. Your browser keeps it for next time.":"Opening the doors"};show();
@@ -105,25 +105,39 @@ function unpackText(a) {
   }
   return to === out.length ? out : out.subarray(0, to);
 }
-const read=async([url,size,sifted])=>{
+const read=async([url,size,sifted],advance)=>{
+
  let r=kept&&await kept.match(url).catch(()=>null);
- if(r){got+=size;show()}else{
+ if(r){advance(size)}else{
   for(let n=0;;n++){let mine=0;try{
    r=await fetch(url);if(!r.ok)throw Error(url+" "+r.status);
-   const from=r.body.getReader(),bits=[];for(;;){const{done,value}=await from.read();if(done)break;bits.push(value);mine+=value.length;got+=value.length;show()}
+   const from=r.body.getReader(),bits=[];for(;;){const{done,value}=await from.read();if(done)break;bits.push(value);mine+=value.length;advance(value.length)}
    if(mine!==size)throw Error(url+" is incomplete");
-   r=new Response(new Blob(bits));break}catch(e){got-=mine;show();if(n>2)throw e;await new Promise(k=>setTimeout(k,800*(n+1)))}}
+   r=new Response(new Blob(bits));break}catch(e){advance(-mine);if(n>2)throw e;await new Promise(k=>setTimeout(k,800*(n+1)))}}
   if(kept)kept.put(url,r.clone()).catch(()=>{});}
  const open=new Response(r.body.pipeThrough(new DecompressionStream("gzip")));
  return sifted?new Blob([unpackText(new Uint8Array(await open.arrayBuffer()))]):open.blob()};
 try{
- const ready=await Promise.all(parts.map(read));show();
- await new Promise(k=>setTimeout(k,40));
+ // Only the title art competes with the scripts, and only on a supported device.
+ for(const name of ["front-key.webp","front-lead.webp","logo.png"]){
+  const link=document.createElement("link");link.rel="preload";link.as="image";link.href="assets/"+name;document.head.append(link)
+ }
+ const ready=await Promise.all(parts.map(p=>read(p,n=>{got+=n;show()})));show();
+ // The regular scripts install their hooks against stable objects. Fill those
+ // objects before the city is built, without executing another 40 MB of JS.
+ const files=window.streetFiles={got:0,total:bytes(city)};
+ Object.assign(window,{"crowdModels":{},"mandiHdModels":{},"sportModels":{"corsa":{"spec":{"length":4.52,"width":2.202,"bodyWidth":2.012,"height":1.315,"wheelbase":2.54,"track":1.684,"halfTrack":0.842,"frontAxle":1.27,"rearAxle":-1.27,"frontRadius":0.34,"rearRadius":0.352,"wheelWidth":0.293,"nose":2.315,"tail":-2.205,"clearance":0.101,"cabinVertices":631,"headLamps":[[-0.792,0.382,1.813],[0.792,0.87,2.247]],"tailLamps":[[-0.834,0.677,-2.172],[0.834,0.927,-2.022]],"indicators":[[-0.942,0.401,-2.2],[0.941,0.545,1.804]],"frontPlate":null,"rearPlate":[[-0.255,0.335,-2.204],[0.255,0.471,-2.191]],"tailPipes":[[-0.635,0.162,-2.198],[0.635,0.472,-2.137]]}},"falco":{"spec":{"length":4.688,"width":2.248,"bodyWidth":2.103,"height":1.275,"wheelbase":2.77,"track":1.77,"halfTrack":0.885,"frontAxle":1.385,"rearAxle":-1.385,"frontRadius":0.352,"rearRadius":0.364,"wheelWidth":0.298,"nose":2.388,"tail":-2.3,"clearance":0.073,"cabinVertices":487,"headLamps":[[-0.862,0.318,1.785],[0.862,0.856,2.286]],"tailLamps":[[-0.898,0.173,-2.248],[0.898,1.245,-2.166]],"indicators":[[-0.829,0.419,-2.271],[0.829,0.849,1.816]],"frontPlate":null,"rearPlate":[[-0.255,0.352,-2.275],[0.255,0.497,-2.262]],"tailPipes":[[-0.57,0.388,-2.299],[0.57,0.56,-2.254]]}},"strale":{"spec":{"length":4.478,"width":2.144,"bodyWidth":1.958,"height":1.278,"wheelbase":2.49,"track":1.646,"halfTrack":0.823,"frontAxle":1.245,"rearAxle":-1.245,"frontRadius":0.322,"rearRadius":0.334,"wheelWidth":0.27,"nose":2.305,"tail":-2.173,"clearance":0.108,"cabinVertices":493,"headLamps":[[-0.666,0.278,1.902],[0.666,0.784,2.198]],"tailLamps":[[-0.798,0.581,-2.13],[0.798,0.755,-2.101]],"indicators":[[-0.906,0.218,-2.127],[0.906,0.704,2.227]],"frontPlate":null,"rearPlate":[[-0.255,0.289,-2.117],[0.255,0.426,-2.092]],"tailPipes":[[-0.721,0.136,-2.117],[0.721,0.427,-2.047]]}}},"delhiModels":{"wagonr":{"anchors":{"plateF":[0,0.6,1.9365,0.46,0.1],"plateR":[0,0.845,-1.7301,0.46,0.1],"hinge":[0.7551,0.78],"wheel":[0.7095,1.2175,-1.2175,0.288],"size":[1.93,1.7,0.81,1.675]},"seat":[-0.35,0.225,-0.02]},"swift":{"anchors":{"plateF":[0,0.525,1.9969,0.46,0.1],"plateR":[0,0.572,-1.7814,0.46,0.1],"hinge":[0.808,0.76],"wheel":[0.757,1.225,-1.225,0.302],"size":[1.98,1.72,0.8675,1.52]},"seat":[-0.36,0.14,-0.02]},"dzire":{"anchors":{"plateF":[0,0.52,2.0002,0.46,0.1],"plateR":[0,0.8,-1.9492,0.46,0.1],"hinge":[0.8088,0.76],"wheel":[0.757,1.225,-1.225,0.297],"size":[1.985,1.915,0.8675,1.515]},"seat":[-0.36,0.14,-0.02]},"nano":{"anchors":{"plateF":[0,0.45,1.5771,0.44,0.095],"plateR":[0,0.67,-1.5845,0.44,0.095],"hinge":[0.6864,0.76],"wheel":[0.657,1.115,-1.115,0.255],"size":[1.56,1.52,0.7475,1.652]},"seat":[-0.32,0.25,0.06]},"thar":{"anchors":{"plateF":[0,0.575,-1.3535,0.48,0.105],"plateR":[0,0.56,-1.8865,0.44,0.1],"hinge":[0.7722,0.6],"wheel":[0.7675000000000001,1.225,-1.225,0.386],"size":[1.79,1.92,0.81,1.835]},"seat":[-0.37,0.36,-0.1]},"scorpio":{"anchors":{"plateF":[0,0.75,2.2138,0.5,0.11],"plateR":[0,0.945,-2.3116,0.5,0.11],"hinge":[0.9048,0.86],"wheel":[0.813,1.375,-1.375,0.385],"size":[2.2,2.27,0.9585,1.84]},"seat":[-0.42,0.38,0.02]},"hector":{"anchors":{"plateF":[0,0.62,2.2628,0.5,0.11],"plateR":[0,0.84,-2.3403,0.5,0.11],"hinge":[0.8634,0.84],"wheel":[0.7919999999999999,1.375,-1.375,0.36],"size":[2.245,2.29,0.9175,1.76]},"seat":[-0.4,0.3,0.02]},"slavia":{"anchors":{"plateF":[0,0.425,2.1577,0.5,0.11],"plateR":[0,0.57,-2.3435,0.5,0.11],"hinge":[0.8172,0.81],"wheel":[0.7555,1.3255,-1.3255,0.322],"size":[2.14,2.29,0.876,1.507]},"seat":[-0.37,0.12,0.04]},"civic":{"anchors":{"plateF":[0,0.4,2.2429,0.5,0.11],"plateR":[0,0.735,-2.3132,0.5,0.11],"hinge":[0.8369,0.83],"wheel":[0.7739999999999999,1.35,-1.35,0.325],"size":[2.225,2.27,0.8995,1.433]},"seat":[-0.37,0.05,0]},"ertiga":{"anchors":{"plateF":[0,0.51,2.162,0.48,0.1],"plateR":[0,0.845,-2.2167,0.48,0.1],"hinge":[0.8184,0.9],"wheel":[0.757,1.37,-1.37,0.31],"size":[2.145,2.18,0.8675,1.69]},"seat":[-0.37,0.2,0.06]}},"armyModels":{}});
+ let begin;
+ files.models=new Promise(k=>begin=k).then(()=>Promise.all(city.map(async p=>{
+   const b=await read(p,n=>files.got+=n),text=await b.text();
+   Object.assign(window[p[3]],JSON.parse(text.slice(p[4],p[5])));
+ })));
+
  let allIn;window.partsIn=new Promise(k=>allIn=k);
  for(const b of ready){const s=document.createElement("script"),u=URL.createObjectURL(new Blob([b],{type:"text/javascript"}));
   await new Promise((ok,no)=>{s.onload=ok;s.onerror=()=>no(Error("a part did not start"));s.src=u;document.body.append(s)});URL.revokeObjectURL(u)}
- allIn();
- if(kept){const now=new Set(parts.map(p=>new URL(p[0],location.href).href));for(const k of await kept.keys())if(!now.has(k.url))kept.delete(k)}
+ allIn();begin();
+ if(kept){const now=new Set(parts.concat(city).map(p=>new URL(p[0],location.href).href));for(const k of await kept.keys())if(!now.has(k.url))kept.delete(k)}
 }catch(e){console.error(e);stop("The game could not finish loading. Check the connection and reload the page.")}
 })();}</script>
   </body>
