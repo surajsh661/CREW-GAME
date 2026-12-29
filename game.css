@@ -8,14 +8,46 @@
   src: url(assets/pixelify-sans.woff2);
   font-display: swap;
 }
+/* Local SIL OFL fonts. Keep canvas and CSS on the same English/Hindi metrics. */
 @font-face {
   font-family: Body;
-  src: url(assets/space-grotesk.woff2);
+  src: url(assets/mukta-500-latin.woff2) format("woff2");
+  font-weight: 100 550;
+  font-display: swap;
+}
+@font-face {
+  font-family: Body;
+  src: url(assets/mukta-500-devanagari.woff2) format("woff2");
+  font-weight: 100 550;
+  unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;
+  font-display: swap;
+}
+@font-face {
+  font-family: Body;
+  src: url(assets/mukta-700-latin.woff2) format("woff2");
+  font-weight: 551 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: Body;
+  src: url(assets/mukta-700-devanagari.woff2) format("woff2");
+  font-weight: 551 1000;
+  unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;
   font-display: swap;
 }
 @font-face {
   font-family: Action;
-  src: url(assets/bangers.woff2);
+  src: url(assets/teko-variable-latin.woff2) format("woff2");
+  font-weight: 100 1000;
+  font-variation-settings: "wght" 650;
+  font-display: swap;
+}
+@font-face {
+  font-family: Action;
+  src: url(assets/teko-variable-devanagari.woff2) format("woff2");
+  font-weight: 100 1000;
+  font-variation-settings: "wght" 650;
+  unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;
   font-display: swap;
 }
 :root {
@@ -1220,14 +1252,6 @@ kbd {
 #ride .icon:hover {
   color: #ffcf55;
 }
-#driveSpeed:not(:empty) {
-  color: white;
-  background: #142637e8;
-  border-radius: 8px;
-  padding: 7px;
-  font: 700 14px Body;
-  font-variant-numeric: tabular-nums;
-}
 #ui:has(#ride:not(:empty)) .walkHelp {
   animation: none;
 }
@@ -1752,83 +1776,124 @@ body:not(.touch) .attacks {
     grid-template-columns: 1fr;
   }
 }
-/* The speed dial leaves the route line, minimap and interaction prompt clear. */
+/* One compact instrument. Positions scale with the panel, including in split view. */
 #ride .roadDial {
   position: relative;
-  width: clamp(126px, 10vw, 162px);
-  aspect-ratio: 160 / 126;
-  background: linear-gradient(150deg, #1d3c4ef5, #071924f5);
-  border: 1px solid #d3f4ff5e;
-  border-radius: 50% 50% 20% 20% / 64% 64% 16% 16%;
-  color: #fffaf1;
-  box-shadow: 0 5px 18px #0b162955;
+  width: 192px;
+  aspect-ratio: 2.04;
+  container-type: inline-size;
+  color: #fffbed;
   pointer-events: none;
   font-variant-numeric: tabular-nums;
-  container-type: inline-size;
+  isolation: isolate;
+  filter: drop-shadow(0 3px 5px #0b16294d);
 }
-.roadDial svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.roadDial text {
-  font:
-    700 10px Body,
-    sans-serif;
-  fill: #d7f3ff;
-}
-.roadDial .dialBase,
-#dialFill {
-  fill: none;
-  stroke-width: 6;
-  stroke-linecap: round;
-}
-.roadDial .dialBase {
-  stroke: #526777;
-}
-#dialFill {
-  stroke: #ffcb51;
-}
-.roadDial.braking #dialFill {
-  stroke: #ff7157;
-}
-.roadDial #driveSpeed:not(:empty),
-.speedUnit,
-#driveGear {
+.roadDial::before {
+  content: "";
   position: absolute;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  line-height: 1;
-  color: inherit;
-  background: none;
-  padding: 0;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(120deg, #101d30df, #122034f7 54%, #201e36ee);
+  clip-path: polygon(8% 0, 100% 0, 100% 88%, 94% 100%, 0 100%, 0 48%);
 }
-.roadDial #driveSpeed:not(:empty) {
-  font:
-    700 22cqw/1 Body,
-    sans-serif;
-  top: 55%;
+#driveSpeed, .speedUnit, #driveGear {
+  position: absolute;
+  transform: skewX(-10deg);
+  line-height: 1;
+}
+#driveSpeed {
+  right: 54%;
+  top: 1.4cqw;
+  font: 650 31cqw/1 Action;
+  letter-spacing: -.025em;
+  text-shadow: 0 .8cqw #090f22;
 }
 .speedUnit {
-  top: 73%;
-  font:
-    600 7.8cqw/1 Body,
-    sans-serif;
-  color: #d1edf3;
+  left: 49%;
+  bottom: 51%;
+  text-transform: uppercase;
+  font: 700 6.5cqw/1 Body;
+  letter-spacing: .05em;
+  color: #cee6ed;
 }
 #driveGear {
-  top: 89%;
-  font:
-    800 8cqw/1 Body,
-    sans-serif;
-  border-radius: 4px;
-  color: #172638;
-  background: #ffd15d;
-  padding: 2px 7px;
+  right: 6%;
+  top: 5cqw;
+  min-width: 17cqw;
+  height: 17cqw;
+  padding: 0 1.5cqw;
+  border-radius: 2cqw;
+  background: #ffd260;
+  color: #13202f;
+  text-align: center;
+  font: 650 14cqw/1.46 Action;
 }
-.roadDial.braking #driveGear {
-  background: #ff815f;
+#driveGear.wide { font-size: 8cqw; line-height: 2.48; }
+.roadDial.braking #driveGear { background: #ff866f; }
+.speedStrip {
+  position: absolute;
+  inset: 55% 6% auto;
+  height: 4.2cqw;
+  transform: skewX(-17deg);
+  background: #465263;
+  mask-image: repeating-linear-gradient(90deg, black 0 3.35%, transparent 3.35% 4%);
 }
+#dialFill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #5deac8 0%, #69dafa 46%, #baa1ff 73%, #ff749f 92%);
+  clip-path: inset(0 calc(100% - var(--speed, 0%)) 0 0);
+  transition: clip-path 80ms linear;
+}
+.fuelStrip {
+  --energy: #ffd260;
+  position: absolute;
+  inset: 68% 6% 5%;
+  display: flex;
+  gap: 3cqw;
+  align-items: center;
+  font: 700 6cqw/1 Body;
+  white-space: nowrap;
+}
+.fuelStrip.electric { --energy: #62e8cd; }
+.fuelStrip.low { --energy: #ff806c; }
+.fuelStrip svg {
+  width: 8.5cqw;
+  height: 8.5cqw;
+  fill: none;
+  stroke: var(--energy);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.fuelStrip.electric .fuelPump, .fuelStrip:not(.electric) .chargeCell { display: none; }
+.fuelTrack {
+  flex: 1;
+  height: 2.8cqw;
+  border-radius: 1cqw;
+  overflow: hidden;
+  background: #526274;
+}
+.fuelTrack::before {
+  display: block;
+  content: "";
+  height: 100%;
+  width: var(--tank, 0%);
+  background: var(--energy);
+  transition: width .2s linear;
+}
+#fuelGauge { color: #dae4ec; }
+#flightDial #fuelGauge { font-size: 5.4cqw; }
+@media (max-height: 490px) {
+  body:not(.touch) #game:has(.roadDial) #phnAsk.incoming {
+    top: auto;
+    bottom: calc(var(--pad) + 108px);
+    gap: 2px;
+    padding: 3px 8px 8px;
+  }
+  body:not(.touch) #game:has(.roadDial) #phnAsk.incoming p { font-size: 15px; }
+}
+.fuelPercent { color: var(--energy); font-size: 7cqw; }
 #interact {
   min-height: 42px;
   padding: 8px 14px 8px 10px;
@@ -1858,7 +1923,7 @@ body:not(.touch) .attacks {
 }
 @media (max-width: 970px), (max-height: 550px), (pointer: coarse) {
   #ride .roadDial {
-    width: 106px;
+    width: 181px;
   }
 }
 @media (max-width: 719px) {
@@ -1876,7 +1941,7 @@ body:not(.touch) .attacks {
     bottom: calc(var(--pad) + 171px);
   }
   .touch #ride .roadDial {
-    width: 84px;
+    width: 164px;
   }
 }
 
@@ -2477,27 +2542,26 @@ body:not(.touch) .attacks {
 .runTag .up { color: #8df0a4; }
 .runTag .down { color: #ff9d8a; }
 
-/* Driving display: a large dial at the bottom right, buttons beside it. */
 .dialLamps {
   position: absolute;
-  left: 50%;
-  top: 34%;
-  transform: translate(-50%, -50%);
+  left: 51%;
+  top: 5cqw;
   display: flex;
-  gap: 4cqw;
+  gap: .7cqw;
 }
-.roadDial .dialLamps svg {
-  width: 8.5cqw;
-  height: 8.5cqw;
+.dialLamps svg {
+  width: 7.3cqw;
+  height: 7.3cqw;
   fill: none;
-  stroke: #d7f3ff2b;
+  stroke: #c8d8eb40;
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.roadDial .dialLamps #lampHead.on { stroke: #7fe0ff; }
-.roadDial .dialLamps #lampHand.on { stroke: #ff7157; }
-.roadDial .dialLamps #lampTyre.on { stroke: #ffcb51; }
+.dialLamps #lampHead.on { stroke: #7fe0ff; }
+.dialLamps #lampHand.on { stroke: #ff7157; }
+.dialLamps #lampTyre.on { stroke: #ffcb51; }
+#flightDial .dialLamps { display: none; }
 @media (min-width: 720px) {
   body:not(.touch) #ride:not(:empty) {
     left: auto;
@@ -2512,16 +2576,13 @@ body:not(.touch) .attacks {
   body:not(.touch) #ride .roadDial {
     grid-column: 2;
     grid-row: 1 / span 2;
-    width: clamp(190px, 18.5vw, 330px);
+    width: clamp(212px, 19vw, 315px);
   }
   body:not(.touch) #ride .icon { grid-column: 1; }
-  body:not(.touch) .roadDial #driveSpeed:not(:empty) { font-size: 25cqw; top: 57%; }
-  body:not(.touch) .speedUnit { top: 74%; }
-  body:not(.touch) .roadDial text { font-size: 9px; }
   body:not(.touch) #ui:has(#ride:not(:empty)) .walkHelp { display: none; }
 }
 @media (min-width: 720px) and (max-height: 550px) {
-  body:not(.touch) #ride .roadDial { width: 168px; }
+  body:not(.touch) #ride .roadDial { width: 181px; }
 }
 
 /* Money, health and police stars, together at the top right. */
@@ -2549,7 +2610,20 @@ body:not(.touch) .attacks {
   min-height: 34px;
   padding: 5px 11px;
 }
+#purse .vital .lifeValue {
+  min-width: 1.55em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+#purse .vital .lifeLoss {
+  background: #ffd782;
+  position: absolute;
+  inset: 0 auto 0 0;
+}
+#purse .vital .lifeNow {position: relative}
+#purse .vital.low .lifeNow {background: #ff414e}
 #purse .vital div {
+  position: relative;
   width: clamp(80px, 9vw, 150px);
   height: 10px;
   overflow: hidden;
@@ -2560,6 +2634,23 @@ body:not(.touch) .attacks {
 #purse .vital.low {
   border-color: #ff6a57;
   color: #ff9b8c;
+}
+#purse .cash {transform-origin: right center}
+.front .frMenu button, .atlasSheet > h2 {text-transform: uppercase}
+.front .frMenu small {text-transform: none}
+@media (prefers-reduced-motion: no-preference) {
+  #purse .vital .lifeNow { transition: width .12s ease-out }
+  #purse .vital .lifeLoss { transition: width .38s cubic-bezier(.2,.65,.3,1) .16s }
+  #purse .pursuit { animation: notice-in .18s ease-out }
+  .front .frMenu button {transition: translate .17s ease-out, color .1s}
+  .front .frMenu button.frHere {translate: .14em 0}
+  #armChip canvas, #meters .supply, .atlasSheet .filters button, .atlasCard button, .atlasSide .zoom button {
+    transition: scale .15s ease-out, border-color .16s, background-color .16s;
+  }
+  #armChip canvas {transform-origin: 75% center}
+  #armChip:hover canvas, #meters .supply:hover, .atlasSide .zoom button:hover {scale: 1.06}
+  #armChip:active canvas, #meters .supply:active, .atlasSheet .filters button:active, .atlasCard button:active, .atlasSide .zoom button:active {scale: .94}
+  @keyframes notice-in {from {opacity:0; translate: 8px 0}}
 }
 #purse .pursuit {
   position: static;
@@ -3125,6 +3216,8 @@ body:not(.touch) .attacks {
   text-align: center;
   clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
 }
+.frCycle i:not(.on) { flex: 0 0 42px; font-size: 24px; line-height: 1; padding: 6px 0; }
+.frCycle i.on { display: grid; place-items: center; }
 .frPick i:hover {
   background: #64507f;
 }
@@ -3200,6 +3293,21 @@ body:not(.touch) .attacks {
 .front kbd.padB { background: #f2668f; }
 .front kbd.padX { background: #69a8e8; }
 .front kbd.padY { background: #f5b921; }
+/* Kenney key faces retain their cutouts against the menu background. */
+.front kbd.frGlyph, .front .frKeys .kpKey.frGlyph:not(.ask) {
+  display: inline-grid; place-items: center; vertical-align: middle;
+  width: 30px; height: 30px; min-width: 0; padding: 0;
+  color: #fff2d5; background: transparent; box-shadow: none; margin-right: 3px;
+}
+.front .frGlyph svg { display:block; width:100%; height:100%; filter:drop-shadow(0 2px 0 #120f1a); pointer-events:none; }
+.front .frKeys .frGlyph:has(svg[viewBox="7 13 50 38"]) { width: 41px; }
+.front .frGlyph > span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.front .frKeys .kpKey.frGlyph.mine:not(.ask), .front .frKeys .kpKey.frGlyph:hover:not(.ask) { color:#ffcf5a; }
+.front .frHint kbd.frGlyph { width:26px; height:26px; margin-right:8px; }
+.front kbd.frGlyph.padA { color:#6ae398; }
+.front kbd.frGlyph.padB { color:#ff8395; }
+.front kbd.frGlyph.padX { color:#84c7ff; }
+.front kbd.frGlyph.padY { color:#ffd162; }
 .front .frPadArt {
   display: block;
   width: min(330px, 80%);
@@ -3250,14 +3358,6 @@ body:not(.touch) .attacks {
 .frRay::after {
   background: #241b2f;
   clip-path: polygon(0 92%, 100% 84%, 100% 100%, 0 100%);
-}
-.frHindi {
-  position: absolute;
-  left: 2vw;
-  top: -1vh;
-  font: 800 34vh/1.15 "Devanagari MT", "Kohinoor Devanagari", "Nirmala UI", "Noto Sans Devanagari", system-ui;
-  white-space: nowrap;
-  color: var(--dark);
 }
 .frCrew {
   position: absolute;
@@ -3574,9 +3674,6 @@ body:not(.touch) .attacks {
   .frRoll > div {
     grid-template-columns: 1fr;
     gap: 2px;
-  }
-  .frHindi {
-    font-size: 19vh;
   }
   .front .at0 { left: 50vw; height: 56vh; bottom: 43vh; }
   .front .at1 { left: 86vw; height: 38vh; bottom: 48vh; }
