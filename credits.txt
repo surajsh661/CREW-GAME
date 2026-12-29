@@ -1,3 +1,17 @@
+The 100STYLE Dataset - Ian Mason
+https://www.ianxmason.com/100style/
+https://zenodo.org/records/8127870
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+The game uses adapted motion data in assets/walk-styles.json. The conversion
+in scripts/motion/walks.mjs selects one stride from each of twenty forward
+BVH recordings, removes travel, aligns foot phase, blends the loop seam
+and quantizes joint directions and rotations. src/retarget.js adapts these
+to the game's skeleton and keeps the game's foot planting and stride length.
+The original recordings and any third-party character meshes are excluded.
+
+
 AEGIS by Mnilax
 https://github.com/Mnilax/aegis
 https://x.com/mnilax
