@@ -3862,12 +3862,15 @@ body:has(#modal > *) #placeCard, body:has(#ui .build) #placeCard { visibility: h
 }
 #ui #interact.aimPrompt:hover, #ui #interact.aimPrompt:focus-visible { background:#87f4df }
 #ui #firstKeys {
-  pointer-events:none; position:absolute; top:calc(var(--pad) + 56px); left:var(--pad);
+  pointer-events:none; position:absolute; top:calc(var(--pad) + 68px); left:var(--pad);
   color:#fffdf3; font:600 clamp(13px,1.1vw,16px)/1.4 Body,sans-serif;
   display:flex; flex-wrap:wrap; gap:6px 13px; align-items:center;
-  padding:8px 12px 8px 10px; max-width:min(520px, 57vw); border-radius:7px;
+  padding:8px 12px 8px 10px; max-width:min(520px, calc(50vw - var(--pad) - 124px)); border-radius:7px;
   border-left:3px solid #6ce6cf; background:linear-gradient(108deg,#0c2136f5,#102332d9);
   box-shadow:0 3px 9px #06152224;
+}
+@media (max-width:719px) {
+  #ui #firstKeys { top:auto; left:50%; transform:translateX(-50%); bottom:19%; width:max-content; max-width:86vw; }
 }
 #firstKeys span { display:flex; gap:7px; align-items:center }
 #firstKeys b { flex:none; text-align:center; min-width:22px; background:#fffdf3;
