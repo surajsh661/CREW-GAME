@@ -3801,3 +3801,47 @@ body:has(#modal > *) #placeCard, body:has(#ui .build) #placeCard { visibility: h
   font-size: .94em;
 }
 .mission .shootTime.urgent { color: #ff9a82; }
+
+.mission .objectiveType {
+  display: block;
+  font: 800 .76em/1.3 Body, sans-serif;
+  letter-spacing: .06em;
+  margin-bottom: 4px;
+  color: #ffd254;
+  text-transform: uppercase;
+}
+.mission .objectiveType.side { color: #54e7ce; }
+
+/* Character-specific first day. Keep the street visible behind the call sheet. */
+.frRoles { max-width: min(60vw, 670px); display: grid; gap: clamp(10px,2.5vh,26px); }
+.frRoles p,.front .frRoles button { font: 550 clamp(15px,2.3vh,21px)/1.35 Body,sans-serif; text-align:left; margin:0; }
+.frRoles p:last-child { font-size:clamp(13px,1.95vh,17px); color:#d6c9d8; }
+.front .frRoles button { color:#fff2db; display:flex; align-items:center; gap:4%; background:#362c42; padding:clamp(12px,2.4vh,26px) 5%; border-left:6px solid #71dfd2; border-radius:0 12px 12px 0; }
+.front .frRoles button.frHere,.front .frRoles button:hover { background:#ffcb56; color:#281e33; border-color:#ff8d41; }
+.frRoles svg { flex:0 0 13%; color:#71dfd2; }
+.frRoles small { display:block; text-transform:uppercase; letter-spacing:.12em; font-weight:800; font-size:.72em; color:#71dfd2; }
+.frRoles b { display:block; font:clamp(26px,4.6vh,50px)/1 Action,Impact,sans-serif; letter-spacing:.025em; margin:.06em 0 .15em; }
+.frRoles button:is(.frHere,:hover) :is(small,svg) { color:#74351d; }
+@media(max-width:720px){.frRoles{max-width:100%}}
+
+#modal:has(.podDesk) {
+  background: linear-gradient(90deg,transparent 25%,#10152873);
+  backdrop-filter:none;
+}
+#game:has(.podDesk) #ui {visibility:hidden}
+.sheet:has(.podDesk) {
+  width:min(92vw,490px);
+  align-self:flex-end;
+  margin-right:4vw;
+  border-top:7px solid #ffb939;
+  padding:clamp(18px,2.5vw,32px);
+  color:#231d31;
+}
+.sheet:has(.podDesk) h2 {font:clamp(29px,4.6vh,44px)/1 Action,Impact,sans-serif;letter-spacing:.02em}
+.sheet:has(.podDesk) small {color:#24605f;letter-spacing:.055em;line-height:1.4}
+.podDesk {display:grid; gap:13px}
+.podDesk .btn {font:700 clamp(15px,2.2vh,18px)/1.22 Body,sans-serif;white-space:normal;text-align:left;padding:12px 15px}
+.podDesk .btn:focus-visible {outline:3px solid #238781;outline-offset:3px}
+.podReply {background:#d7efe8;border-left:4px solid #258774;padding:10px 14px}
+.podReply b {display:block}
+.podReply:has(~ .podOption) {background:#ffe3cb;border-color:#b95520}
