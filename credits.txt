@@ -331,6 +331,33 @@ Re-encoded from the 320 kbps MP3 to 128 kbps AAC; the music itself is unchanged.
 Source SHA-256 starts fe8be08bc5f1ad51.
 
 
+Free clothes the sewn garments are cut from
+
+Kurtha Surwal - SAXN
+https://sketchfab.com/3d-models/kurtha-surwal-f3f5dbcbf1b74939a8c8d51de57c0631
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+http://creativecommons.org/licenses/by/4.0/
+
+Used for the fall of the pyjama in src/sewn-data.js. Changed for this game:
+scripts/sew/fit.py fits the trousers to the game's bodies and
+scripts/sew/legs.py keeps only how far the cloth stands from the leg. The
+model itself, its pictures and its colours are not in the game.
+
+indian woman in traditional saree outfit - abhiaimer
+https://sketchfab.com/3d-models/indian-woman-in-traditional-saree-outfit-895a6682c82245058f408da36a80cb75
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+http://creativecommons.org/licenses/by/4.0/
+
+Used for the shape of the saree's skirt in src/sewn-data.js. Changed for this
+game: fitted to the game's bodies and cleared of the legs, then
+scripts/sew/skirt.py keeps only its outer shape and adds pleats and a hem.
+The model itself, its pictures and its colours are not in the game.
+
+The kurta is the game's own pattern, sewn and simulated by scripts/sew/sew.py
+and ironed by scripts/sew/press.py. The body shapes use MakeHuman targets
+(CC0), see makehuman.txt.
+
+
 Poly Haven · CC0 1.0 · https://polyhaven.com/license
 Asphalt 02, Brick Wall 001, White Stucco, Concrete Panels and Concrete Pavement. Colour and OpenGL normal maps, 1K.
 https://polyhaven.com/a/asphalt_02
@@ -531,6 +558,10 @@ Regenerate with python3 scripts/import-human.py build/hm08 --clothes
 after placing the source data in build/hm08. The weave, checks, kurta
 extension and saree draping geometry are authored in the game.
 
+src/anime-forms-data.js: head, cheek, chin and nose shapes (makehuman-targets,
+"explicitly released as CC0 in september 2020"), carried onto the drawn faces by
+scripts/anime-head/mh-forms.py.
+
 
 Kenney · RPG Audio · CC0 1.0
 https://kenney.nl/assets/rpg-audio
@@ -558,6 +589,29 @@ https://kenney.nl/assets
 OGG and WAV mirrors: github.com/Boyquotes (…-for-godot repositories) and github.com/Calinou
   msn-metal.mp3   from Impact Sounds, impact_metal_heavy_000.ogg
   msn-paper.mp3   from RPG Audio, book_flip_1.ogg
+
+
+Modern music · assets/tunes/
+
+"आत्मा\soul 2" by podnebo prod., https://www.jamendo.com/track/1545451, licensed under CC BY 3.0, https://creativecommons.org/licenses/by/3.0/ (edited: converted to AAC, played at another loudness)
+
+Thar by Pratzapp & sakura Hz | https://soundcloud.com/pratzapp https://soundcloud.com/sakurahertz Royalty Free Music by https://www.free-stock-music.com Creative Commons / Attribution 3.0 Unported License (CC BY 3.0) https://creativecommons.org/licenses/by/3.0/deed.en_US (edited: converted to AAC, played at another loudness)
+
+Ravana by yoitrax | https://soundcloud.com/yoitrax Royalty Free Music by https://www.free-stock-music.com Creative Commons / Attribution 3.0 Unported License (CC BY 3.0) https://creativecommons.org/licenses/by/3.0/deed.en_US (edited: converted to AAC, played at another loudness)
+
+Reality by ASHUTOSH | https://www.youtube.com/channel/UCzmwQl35XMTQokZ9XmToKSg https://www.ashutoshmusic.com/music Royalty Free Music by https://www.free-stock-music.com Creative Commons / Attribution 3.0 Unported License (CC BY 3.0) https://creativecommons.org/licenses/by/3.0/deed.en_US (edited: converted to AAC, played at another loudness)
+
+Bhangra Bass by Punch Deck | https://soundcloud.com/punch-deck Royalty Free Music by https://www.free-stock-music.com Creative Commons / Attribution 3.0 Unported License (CC BY 3.0) https://creativecommons.org/licenses/by/3.0/deed.en_US (edited: converted to AAC, played at another loudness)
+
+Zurna by Sapajou | https://soundcloud.com/sapajoubeats Royalty Free Music by https://www.free-stock-music.com Creative Commons / Attribution 3.0 Unported License (CC BY 3.0) https://creativecommons.org/licenses/by/3.0/deed.en_US (edited: converted to AAC, played at another loudness)
+
+Marathon by Sapajou | https://soundcloud.com/sapajoubeats Royalty Free Music by https://www.free-stock-music.com Creative Commons / Attribution 3.0 Unported License (CC BY 3.0) https://creativecommons.org/licenses/by/3.0/deed.en_US (edited: converted to AAC, played at another loudness)
+
+Downtown by Pratzapp | https://soundcloud.com/pratzapp Royalty Free Music by https://www.free-stock-music.com Creative Commons / Attribution 3.0 Unported License (CC BY 3.0) https://creativecommons.org/licenses/by/3.0/deed.en_US (edited: converted to AAC, played at another loudness)
+
+Phxntxm by Mehul Choudhary | https://soundcloud.com/mehulchoudhary Royalty Free Music by https://www.free-stock-music.com Creative Commons / Attribution 3.0 Unported License (CC BY 3.0) https://creativecommons.org/licenses/by/3.0/deed.en_US (edited: converted to AAC, played at another loudness)
+
+Dilli Chale, Dhol Vajda, Tabla Chase and Raat Drive (S’QB Radio) were made for this game with ElevenLabs Music, 30 December 2026. The words are written for the game.
 
 
 Copyright (c) 2014, Girish Dalvi, Ek Type. All rights reserved.
@@ -1195,6 +1249,74 @@ SOFTWARE.
 ----------------------------------------------------------------------
 
 
+Street props (src/street-props.js, src/street-props-models.js, assets/street-props.webp)
+
+Fifteen models from sketchfab.com, each CC BY 4.0
+(Creative Commons Attribution 4.0 International)
+https://creativecommons.org/licenses/by/4.0/
+
+"Panipuri Thela" by ashirwadt598
+https://sketchfab.com/3d-models/panipuri-thela-ba16e82ff26f4b38b5839b476a80aaa1
+
+"Pani Puri Thela | Golgappa Thela | Chant Redi" by web4click
+https://sketchfab.com/3d-models/pani-puri-thela-golgappa-thela-chant-redi-311e5c7658f140dcb6b5480f67317e32
+
+"Thela street food stall" by anandmohan662
+https://sketchfab.com/3d-models/thela-street-food-stall-9407e18db7404bd5855707dd12ecd149
+
+"LPG Gas Cylinder" by lord_hypersonic
+https://sketchfab.com/3d-models/lpg-gas-cylinder-18ca9f4949fa4682a530af2fa29f6191
+
+"Indian Post Box" by Geeky_
+https://sketchfab.com/3d-models/indian-post-box-59fba50057104b9c9322e4827813ab05
+
+"Indian Pottery" by Adarsh Sahu
+https://sketchfab.com/3d-models/indian-pottery-6b2ff84f95184c69a1690e818e41a126
+
+"Hindustan Ambassador" by rSquare
+https://sketchfab.com/3d-models/hindustan-ambassador-a84ef7126b2b43adb7b4b28a4d42e5fb
+
+"Milk Can" by hellboy_hunts
+https://sketchfab.com/3d-models/milk-can-12395e6ea77c4f519e0bd37bb086f86f
+
+"Hat gadi (Indian Hand Cart)" by 4mecharmi
+https://sketchfab.com/3d-models/hat-gadi-indian-hand-cart-a108b5dd469045f182eabf41f10b0d26
+
+Changed for this game: far fewer triangles, a near and a far shape of each,
+all their pictures packed small into one, brand names and number plates taken
+off, sizes set to life, and drawn in the game's own light and line.
+The golgappa cart has new wheels and more puris; the chaat cart and the food
+stall have more food, jars, plates and a bulb; the clay pots are of lighter clay
+with a painted band; the tea stall's cart is made from parts of the golgappa cart.
+
+Added on 31 December 2026, six more, also CC BY 4.0:
+
+"Chai Tapri Stall lowpoly" by Game developer (Desi_GameDeveloper)
+https://sketchfab.com/3d-models/chai-tapri-stall-lowpoly-7142f9342c8d4726837896e6aaa0c7ba
+
+"Indian street shop" by nayan pachori
+https://sketchfab.com/3d-models/indian-street-shop-a7476a895cb841709ccbd5d9d8b96f36
+
+"indian_ Yatri Pratikshalaya 3D Model" by kinggop134 (as named in the file; the page also shows Mohit_3dWorld)
+https://sketchfab.com/3d-models/indian--yatri-pratikshalaya-3d-model-2075e96d84a0409fbb20a0eb23e2fffd
+
+"Stylized Bench" by lazarys
+https://sketchfab.com/3d-models/stylized-bench-11deb5e3a4fa4f31b766cda4d36f8bc0
+
+"Vietnamese Red Plastic Stool" by Saigon Sidewalk
+https://sketchfab.com/3d-models/vietnamese-red-plastic-stool-game-ready-pbr-f07bfecbffa648c3b61227760901942b
+
+"Clay garden pots set" by markuzo
+https://sketchfab.com/3d-models/clay-garden-pots-set-64ff23ac3d724e78a486b7b891c12285
+
+Changed for this game: photo pictures replaced by flat painted patches in the
+one shared picture, all words and brands taken off, several colours of each, a
+near and a far shape, sizes set to life. The stool and the pots were built again
+from the models' own outlines. The tea shed and the paan kiosk were opened in
+front and given a counter, food, jars and a bulb; the shelter lost its plinth
+and has a route map without words.
+
+
 Copyright 2023 The Teko Project Authors (https://www.github.com/googlefonts/teko)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -1384,6 +1506,50 @@ CC0 1.0. Trimmed from the game's licensed ambience, denoised, filtered,
 faded, levelled and encoded. Vehicle assignments are for the fictional fleet.
 
 
+Village models beside the Aravali highway (src/village-kit.js)
+Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+Changed: made lighter, cut to flat colours, repainted; no pictures or badges kept.
+
+Mud House v1.0 · tasifrari
+https://sketchfab.com/3d-models/mud-house-v10-game-ready-low-poly-889206b65c3a4b5bb8757231da995859
+
+Desi Hut low poly · NG Creations
+https://sketchfab.com/3d-models/desi-hut-low-poly-e1e1e44b464c4d5cb7c4163e5b5d6baf
+
+Cart · Arpit Thakur
+https://sketchfab.com/3d-models/cart-497fca3a1a364689a33d03038cfdd06c
+
+Chicken - rigged · Maf'j Alvarez
+https://sketchfab.com/3d-models/chicken-rigged-6e3b93c078114c52bfe4cfa08b9843eb
+
+Hindustan Ambassador · rSquare  (src/village-car.js, "wheel")
+https://sketchfab.com/3d-models/hindustan-ambassador-a84ef7126b2b43adb7b4b28a4d42e5fb
+
+Bull · stealth86  (src/cattle-kit.js: body, bones and walk; made over into bullock, goat and sheep; its walk moves the cow and the buffalo too)
+https://sketchfab.com/3d-models/bull-d0f2ff31252a4c9cb084b1ac3a2e4d8b
+
+Indian lorry with a bonnet · apv004  (src/road-kit.js, "lorry")
+https://sketchfab.com/3d-models/indian-truck-tata-se-lorry-3d-model-b86c47f6a28347b3a942e33dae1af6f5
+
+Small Van · Nirmal.Justin  (src/road-kit.js, "van")
+https://sketchfab.com/3d-models/small-van-e2427c68f2f14b1aa4abe104cfad6496
+
+Brahman Cow · kunyong_Chen  (src/herd-kit.js, "cow": body of cow and calf; horns, eyes and tail made new)
+https://sketchfab.com/3d-models/brahman-cow-d77b862414c048728e02d66671808d13
+
+Water Buffalo · kenchoo  (src/herd-kit.js, "buffalo": body of buffalo and buffalo calf; horns, eyes and tail made new)
+https://sketchfab.com/3d-models/water-buffalo-52704a4f28eb437694affaed27dec3cb
+
+Ambassador Car · ITZ_KING_COBRA_(IT'Z JP)  (src/village-car.js, "body" and "glass"; src/road-kit.js, "round")
+https://sketchfab.com/3d-models/hindustani-motors-ambassador-yellow-taxi-model-9eafa2cbb4414e479cb6bb38ac305620
+
+Fiat 1100T (1958) · MizuCorp  (src/village-rides.js, "goods")
+https://sketchfab.com/3d-models/fiat-1100t-1958-0ee74f4c22084b938bdd5d85a050faf6
+
+Willy's Jeep · Christian-Gomez  (src/village-rides.js, "jeep")
+https://sketchfab.com/3d-models/willys-jeep-1ab67bad49c7415daa2c763ac476da96
+
+
 The drawn faces of the cast start from the head of a VRoid Studio sample
 character by pixiv Inc.: its face mesh and its expression shapes.
 Sample models listed as CC0. The licence field stored in the file was read
@@ -1407,6 +1573,14 @@ HairSample_Male.vrm and Sakurada_Fumiriya.vrm, VRoid Studio sample characters by
 Both files carry the licence CC0 (public domain dedication) in their own data.
 Taken from the collection https://github.com/madjin/vrm-samples
 Only the shape of the hair locks is used. They were cut, curled and coloured anew for this game.
+
+More heads for the cast (src/anime-heads-data.js, made by scripts/anime-head/extract.py, carry-all.py and more-heads.py)
+Base_Male.vrm, Base_Female.vrm and Vita.vrm, VRoid Studio sample
+characters by pixiv Inc. The CC0 dedication stands in each file's own data.
+Only the shape of the face and of the closing eyes is used, moved onto the
+vertices of the first head (Victoria_Rubin.vrm) so the paint and expressions fit.
+No texture, hair, body, clothing or name from these samples is in the game.
+src/real-heads.js mixes and adjusts them a little for each person.
 
 
 wawa-lipsync 0.0.2 · https://github.com/wass08/wawa-lipsync
